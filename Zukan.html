@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="ミノガメのいろいろな姿を集めた図鑑。">
+    <title>ミノガメ図鑑 | ミノガメの住処</title>
+
+    <!--
+        ============================================================
+        ミノガメ図鑑
+        ============================================================
+        編集のしかた:
+        1. 左のリストに新しい項目を足す
+           <li><a href="#no-038"><span class="list-no">No.038</span>名前</a></li>
+        2. 右側の図鑑ページを1件分コピーして足す
+           id="no-038" のように、リストの href と同じ番号にする
+        3. 画像・名前・説明・元の投稿リンクを書き換える
+
+        色や画像サイズを変えたいときは、下の <style> の
+        「色の設定」と「画像枠」のコメント付近を見てください。
+        ============================================================
+    -->
+
+    <style>
+        /* ========================================================
+           色の設定
+           サイト全体の色を変えたいときは、まずここを触る
+           ======================================================== */
+        :root {
+            --background: #3380c8;      /* ページ全体の背景（青） */
+            --paper: #fff8dc;           /* 本のページっぽい紙の色 */
+            --paper-edge: #d8c690;      /* 紙のふちの色 */
+            --ink: #17324a;             /* 文字の色 */
+            --accent: #c2410c;          /* 番号などの強調色 */
+            --list-background: lightgreen; /* 左リストの背景 */
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+            background-color: var(--background);
+            color: var(--ink);
+        }
+
+        /* 上部のナビゲーション */
+        .navbar {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px 48px;
+            padding: 18px 20px;
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .navbar a {
+            color: white;
+            text-decoration: none;
+        }
+
+        .navbar a:hover,
+        .navbar a:focus-visible {
+            color: #d9f99d;
+            text-decoration: underline;
+        }
+
+        /* ページ全体の幅 */
+        .content {
+            width: min(1180px, calc(100% - 32px));
+            margin: 0 auto;
+            padding: 8px 0 48px;
+        }
+
+        /* 表紙っぽい見出し部分 */
+        .cover {
+            background-color: lightgreen;
+            border-radius: 16px;
+            padding: 30px 24px;
+            margin-bottom: 22px;
+            text-align: center;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
+        }
+
+        .cover h1 {
+            margin: 0;
+            font-size: 52px;
+            line-height: 1.2;
+        }
+
+        .cover p {
+            margin: 12px 0 0;
+            font-size: 20px;
+            line-height: 1.7;
+        }
+
+        /* 左リスト＋右ページの2カラム配置 */
+        .book {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 22px;
+            align-items: start;
+        }
+
+        /* 左側の目次リスト。スクロールしても付いてくる */
+        .index {
+            position: sticky;
+            top: 16px;
+            max-height: calc(100vh - 32px);
+            overflow-y: auto;
+            background-color: var(--list-background);
+            border-radius: 16px;
+            padding: 20px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
+        }
+
+        .index h2 {
+            margin: 0 0 14px;
+            font-size: 28px;
+        }
+
+        .index ol {
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        .index li + li {
+            margin-top: 6px;
+        }
+
+        .index a {
+            display: block;
+            padding: 7px 9px;
+            border-radius: 9px;
+            color: var(--ink);
+            font-size: 16px;
+            line-height: 1.45;
+            text-decoration: none;
+        }
+
+        .index a:hover,
+        .index a:focus-visible {
+            background-color: rgba(255, 255, 255, 0.55);
+            text-decoration: underline;
+        }
+
+        .list-no {
+            display: inline-block;
+            min-width: 58px;
+            color: var(--accent);
+            font-weight: bold;
+        }
+
+        /* 右側の図鑑ページを縦に並べる場所 */
+        .pages {
+            display: grid;
+            gap: 22px;
+        }
+
+        /* 図鑑1件分＝本の1ページ */
+        .page {
+            scroll-margin-top: 18px;
+            background-color: var(--paper);
+            border: 1px solid var(--paper-edge);
+            border-left: 12px solid var(--paper-edge);
+            border-radius: 8px 18px 18px 8px;
+            padding: 26px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
+        }
+
+        .number {
+            margin: 0;
+            color: var(--accent);
+            font-size: 18px;
+            font-weight: bold;
+            letter-spacing: 0.08em;
+        }
+
+        .page h2 {
+            margin: 4px 0 18px;
+            font-size: 34px;
+            line-height: 1.3;
+        }
+
+        /* ========================================================
+           画像枠
+           全ての画像を同じ大きさで見せるための設定。
+           aspect-ratio を変えると枠の形が変わる。
+           object-fit: contain は、画像を切らずに枠内へ収める指定。
+           cover にすると枠いっぱいに広がる代わりに端が切れる。
+           ======================================================== */
+        .photo {
+            width: min(520px, 100%);
+            aspect-ratio: 1 / 1;
+            margin: 0 auto;
+            padding: 12px;
+            background-color: white;
+            border: 1px solid var(--paper-edge);
+            border-radius: 12px;
+        }
+
+        .photo img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .description {
+            margin: 20px 0 0;
+            font-size: 20px;
+            line-height: 1.8;
+        }
+
+        .description a,
+        .source a {
+            color: var(--ink);
+            font-weight: bold;
+        }
+
+        .source {
+            margin: 12px 0 0;
+            font-size: 16px;
+        }
+
+        /* ========================================================
+           スマホ表示
+           画面が狭いときは、リストを上、図鑑ページを下にする
+           ======================================================== */
+        @media (max-width: 820px) {
+            .navbar {
+                gap: 14px 28px;
+                font-size: 22px;
+            }
+
+            .cover h1 {
+                font-size: 38px;
+            }
+
+            .cover p {
+                font-size: 17px;
+            }
+
+            .book {
+                grid-template-columns: 1fr;
+            }
+
+            .index {
+                position: static;
+                max-height: 320px;
+            }
+
+            .page {
+                padding: 20px;
+            }
+
+            .page h2 {
+                font-size: 28px;
+            }
+
+            .description {
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- 上部のナビゲーション。リンクを増やすときはここに <a> を足す -->
+    <nav class="navbar" aria-label="メインナビゲーション">
+        <a href="./">Home</a>
+        <a href="Portfolio.html">Portfolio</a>
+        <a href="Zukan.html" aria-current="page">Zukan</a>
+    </nav>
+
+    <main class="content">
+
+        <!-- 表紙 -->
+        <header class="cover">
+            <h1>ミノガメ図鑑</h1>
+            <p>ミノガメのいろいろな姿を集めた図鑑。全37種。</p>
+        </header>
+
+        <div class="book">
+
+            <!--
+                左側の目次リスト
+                新しい姿を足すときは、ここにも1行追加する。
+                href="#no-038" の番号と、右側ページの id="no-038" を合わせる。
+            -->
+            <aside class="index" aria-labelledby="index-heading">
+                <h2 id="index-heading">リスト</h2>
+                <ol>
+                <li><a href="#no-001"><span class="list-no">No.001</span>デフォの姿（最新版 Ver.4）</a></li>
+                <li><a href="#no-002"><span class="list-no">No.002</span>赤紙の姿</a></li>
+                <li><a href="#no-003"><span class="list-no">No.003</span>ラップミノガメ</a></li>
+                <li><a href="#no-004"><span class="list-no">No.004</span>寝てる姿</a></li>
+                <li><a href="#no-005"><span class="list-no">No.005</span>悩んでる姿</a></li>
+                <li><a href="#no-006"><span class="list-no">No.006</span>節分の姿</a></li>
+                <li><a href="#no-007"><span class="list-no">No.007</span>クリスマスの姿（背景あり）</a></li>
+                <li><a href="#no-008"><span class="list-no">No.008</span>ミノガメ1万円札</a></li>
+                <li><a href="#no-009"><span class="list-no">No.009</span>デフォの姿（Ver.2）</a></li>
+                <li><a href="#no-010"><span class="list-no">No.010</span>ARグラスの姿</a></li>
+                <li><a href="#no-011"><span class="list-no">No.011</span>つまみの顔がついた姿</a></li>
+                <li><a href="#no-012"><span class="list-no">No.012</span>ゲーミングミノガメ</a></li>
+                <li><a href="#no-013"><span class="list-no">No.013</span>Blender課題の姿</a></li>
+                <li><a href="#no-014"><span class="list-no">No.014</span>病んでそうな姿</a></li>
+                <li><a href="#no-015"><span class="list-no">No.015</span>ピン魔材がぶ飲みの姿</a></li>
+                <li><a href="#no-016"><span class="list-no">No.016</span>酒酔っ払いの姿</a></li>
+                <li><a href="#no-017"><span class="list-no">No.017</span>久野ちゃまのアイコン</a></li>
+                <li><a href="#no-018"><span class="list-no">No.018</span>DELLのPCで課題する姿</a></li>
+                <li><a href="#no-019"><span class="list-no">No.019</span>金髪の姿</a></li>
+                <li><a href="#no-020"><span class="list-no">No.020</span>死んだときの姿</a></li>
+                <li><a href="#no-021"><span class="list-no">No.021</span>疲労の姿</a></li>
+                <li><a href="#no-022"><span class="list-no">No.022</span>デフォの姿（Ver.3）</a></li>
+                <li><a href="#no-023"><span class="list-no">No.023</span>シロちゃんのあほ毛の姿</a></li>
+                <li><a href="#no-024"><span class="list-no">No.024</span>巨大リクガメといる姿</a></li>
+                <li><a href="#no-025"><span class="list-no">No.025</span>発狂の姿</a></li>
+                <li><a href="#no-026"><span class="list-no">No.026</span>ウミガメと泳いでる姿</a></li>
+                <li><a href="#no-027"><span class="list-no">No.027</span>ビジュアル情報処理の課題</a></li>
+                <li><a href="#no-028"><span class="list-no">No.028</span>クリスマスの姿（背景なし）</a></li>
+                <li><a href="#no-029"><span class="list-no">No.029</span>ぴえんの姿</a></li>
+                <li><a href="#no-030"><span class="list-no">No.030</span>蓑虫の姿</a></li>
+                <li><a href="#no-031"><span class="list-no">No.031</span>Twitterの姿</a></li>
+                <li><a href="#no-032"><span class="list-no">No.032</span>Processingで作ったミノガメ</a></li>
+                <li><a href="#no-033"><span class="list-no">No.033</span>バカンスの姿</a></li>
+                <li><a href="#no-034"><span class="list-no">No.034</span>野球の姿</a></li>
+                <li><a href="#no-035"><span class="list-no">No.035</span>ハロウィンの姿</a></li>
+                <li><a href="#no-036"><span class="list-no">No.036</span>元祖ミノガメ</a></li>
+                <li><a href="#no-037"><span class="list-no">No.037</span>UE5で作ったミノガメ</a></li>
+                </ol>
+            </aside>
+
+            <!--
+                右側の図鑑ページ一覧
+                1件追加するときは、下の <article class="page"> から
+                </article> までをコピーして、番号・名前・画像・説明・リンクを変える。
+            -->
+            <section class="pages" aria-label="ミノガメ図鑑のページ一覧">
+            <!-- No.001 デフォの姿（最新版 Ver.4） -->
+            <article class="page" id="no-001">
+                <p class="number">No.001</p>
+                <h2>デフォの姿（最新版 Ver.4）</h2>
+                <figure class="photo">
+                    <img src="https://pbs.twimg.com/media/G1_yyZfa4AARu9Y?format=jpg&amp;name=small" alt="デフォの姿（最新版 Ver.4）" loading="lazy">
+                </figure>
+                <p class="description">デフォの姿最新版(Ver 4)</p>
+                <p class="source"><a href="https://x.com/openminogame/status/1966793165249139197/photo/1">元の投稿を見る</a></p>
+            </article>
+
+            <!-- No.002 赤紙の姿 -->
+            <article class="page" id="no-002">
+                <p class="number">No.002</p>
+                <h2>赤紙の姿</h2>
+                <figure class="photo">
+                    <img src="https://pbs.twimg.com/media/GrpNN15WoAIBQUi?format=jpg&amp;name=small" alt="赤紙の姿" loading="lazy">
+                </figure>
+                <p class="description">赤紙にしたときに作った</p>
+                <p class="source"><a href="https://x.com/openminogame/status/1925936694362067437/photo/1">元の投稿を見る</a></p>
+            </article>
+
+            <!-- No.003 ラップミノガメ -->
+            <article class="page" id="no-003">
+                <p class="number">No.003</p>
+                <h2>ラップミノガメ</h2>
+                <figure class="photo">
+                    <img src="https://pbs.twimg.com/ext_tw_video_thumb/1846260847062274309/pu/img/TaHttj3VIjqkTx4d.jpg" alt="ラップミノガメ" loading="lazy">
+                </figure>
+                <p class="description">動画作れるAIが話題になったときに作ったラップミノガメ</p>
+                <p class="source"><a href="https://x.com/openminogame/status/1846260847062274309/video/2">元の動画を見る</a></p>
+            </article>
+
+            <!-- No.004 寝てる姿 -->
+            <article class="page" id="no-004">
+                <p class="number">No.004</p>
+                <h2>寝てる姿</h2>
+                <figure class="photo">
+                    <img src="https://pbs.twimg.com/media/GT6djHxWkAA3dnS?format=png&amp;name=360x360" alt="寝てる姿" loading="lazy">
+                </figure>
+                <p class="description">寝てる姿</p>
+                <p class="source"><a href="https://x.com/openminogame/status/1819064530066198571/photo/1">元の投稿を見る</a></p>
+            </article>
+
+            <!-- No.005 悩んでる姿 -->
+            <article class="page" id="no-005">
+                <p class="number">No.005</p>
+                <h2>悩んでる姿</h2>
+                <figure class="photo">
+                    <img src="https://pbs.twimg.com/media/GTpOgjBasAE6Wd8?format=jpg&amp;name=small" alt="悩んでる姿" loading="lazy">
+                </figure>
+                <p class="description">悩んでる姿</p>
+                <p class="source"><a href="https://x.com/openminogame/status/1817851723110567970/photo/1">元の投稿を見る</a></p>
+            </article>
+
+            <!-- No.006 節分の姿 -->
+            <article class="page" id="no-006">
+                <p class="number">No.006</p>
+                <h2>節分の姿</h2>
+                <figure class="photo">
+                    <img src="https://pbs.twimg.com/media/GECil9waMAATBVe?format=jpg&amp;name=small" alt="節分の姿" loading="lazy">
+                </figure>
+                <p class="description">節分の姿</p>
+                <p class="source"><a href="https://x.com/openminogame/status/1747575494449717248/photo/1">元の投稿を見る</a></p>
+            </article>
+
+            <!-- No.007 クリスマスの姿（背景あり） -->
+            <article class="page" id="no-007">
+                <p class="number">No.007</p>
+                <h2>クリスマスの姿（背景あり）</h2>
+                <figure class="photo">
+                    <img src="https://pbs.twimg.com/media/GCFrgilaoAA39YW?format=jpg&amp;name=small" alt="クリスマスの姿（背景あり）" loading="lazy">
+                </figure>
+                <p class="description">クリスマスの姿(背景あり)</p>
+                <p class="source"><a href="https://x.com/openminogame/status/1738789140093878666/photo/1">元の投稿を見る</a></p>
+            </article>
+
+            <!-- No.008 ミノガメ1万円札 -->
+            <article class="page" id="no-008">
+                <p class="number">No.008</p>
+                <h2>ミノガメ1万円札</h2>
+                <figure class="photo">
+                    <img src="https://pbs.twimg.com/media/GAOpOiiakAAFWbT?format=jpg&amp;name=small" alt="ミノガメ1万円札" loading="lazy">
+                </figure>
+                <p class="description">ミノガメ1万円札、研究室にもまだあるはず</p>
+                <p class="source"><a href="https://x.com/openminogame/status/1730412898344944000/photo/1">元の投稿を見る</a></p>
+            </article>
+
+            <!-- No.009 デフォの姿（Ver.2） -->
+            <article class="page" id="no-009">
+                <p class="number">No.009</p>
+                <h2>デフォの姿（Ver.2）</h2>
+                <figure class="photo">
+                    <img src="https://pbs.twimg.com/media/GAOorVzbEAAaIrm?format=png&amp;name=small" alt="デフォの姿（Ver.2）" loading="lazy">
+                </figure>
+                <p class="description">デフォの姿(ver 2)</p>
+                <p class="source"><a href="https://x.com/openminogame/status/1730412160613044688/photo/1">元の投稿を見る</a></p>
+            </article>
+
+            <!-- No.010 ARグラスの姿 -->
+            <article class="page" id="no-010">
+                <p class="number">No.010</p>
+                <h2>ARグラスの姿</h2>
+                <figure class="photo">
+                    <img src="https://pbs.twimg.com/media/F9NRnzuaoAE-ugq?format=png&amp;name=360x360" alt="ARグラスの姿" loading="lazy">
+                </figure>
+                <p class="description">ARグラスの姿</p>
+                <p class="source"><a href="https://x.com/openminogame/status/1716805647856218499/photo/1">元の投稿を見る</a></p>
+            </article>
+
+            <!-- No.011 つまみの顔がついた姿 -->
+            <article class="page" id="no-011">
+                <p class="number">No.011</p>
+                <h2>つまみの顔がついた姿</h2>
+                <figure class="photo">
+                    <img src="https://pbs.twimg.com/media/F9NRn0Lb0AE3H2L?format=jpg&amp;name=360x360" alt="つまみの顔がついた姿" loading="lazy">
+                </figure>
+                <p class="description">つまみ(つまみねっと、<a href="https://x.com/trpfrog">@trpfrog</a>のTwitterリンク)の顔がついた</p>
+                <p class="source"><a href="https://x.com/openminogame/status/1716805647856218499/photo/2">元の投稿を見る</a></p>
+            </article>
+
+            <!-- No.012 ゲーミングミノガメ -->
+            <article class="page" id="no-012">
+                <p class="number">No.012</p>
+                <h2>ゲーミングミノガメ</h2>
+                <figure class="photo">
+                    <img src="https://pbs.twimg.com/media/F9NRkt3bQAAiyB3?format=jpg&amp;name=360x360" alt="ゲーミングミノガメ" loading="lazy">
+                </figure>
+                <p class="description">ゲーミングミノガメ</p>
+                <p class="source"><a href="https://x.com/openminogame/status/1716805581045150126/photo/1">元の投稿を見る</a></p>
+            </article>
+
+            <!-- No.013 Blender課題の姿 -->
+            <article class="page" id="no-013">
+                <p class="number">No.013</p>
+                <h2>Blender課題の姿</h2>
+                <figure class="photo">
+                    <img src="https://pbs.twimg.com/media/F9NRkuua8AAApPH?format=jpg&amp;name=360x360" alt="Blender課題の姿" loading="lazy">
+                </figure>
+                <p class="description">大学のBlender課題で作った時の、一時期こいつを進化派生にしようとしてた</p>
+                <p class="source"><a href="https://x.com/openminogame/status/1716805581045150126/photo/3">元の投稿を見る</a></p>
+            </article>
+
+            <!-- No.014 病んでそうな姿 -->
+            <article class="page" id="no-014">
+                <p class="number">No.014</p>
+                <h2>病んでそうな姿</h2>
+                <figure class="photo">
+                    <img src="https://pbs.twimg.com/media/F9NRkvNbMAAfTW1?format=jpg&amp;name=360x360" alt="病んでそうな姿" loading="lazy">
+                </figure>
+                <p class="description">なんか、病んでそうな姿</p>
+                <p class="source"><a href="https://x.com/openminogame/status/1716805581045150126/photo/4">元の投稿を見る</a></p>
+            </article>
+
+            <!-- No.015 ピン魔材がぶ飲みの姿 -->
+            <article class="page" id="no-015">
+                <p class="number">No.015</p>
+                <h2>ピン魔材がぶ飲みの姿</h2>
+                <figure class="photo">
+                    <img src="https://pbs.twimg.com/media/F9NRhMiaoAAYf-a?format=jpg&amp;name=360x360" alt="ピン魔材がぶ飲みの姿" loading="lazy">
+                </figure>
+                <p class="description">ピン魔材がぶ飲みの姿</p>
+                <p class="source"><a href="https://x.com/openminogame/status/1716805520630386749/photo/1">元の投稿を見る</a></p>
+            </article>
+
+            <!-- No.016 酒酔っ払いの姿 -->
+            <article class="page" id="no-016">
+                <p class="number">No.016</p>
+                <h2>酒酔っ払いの姿</h2>
+                <figure class="photo">
+                    <img src="https://pbs.twimg.com/media/F9NRhNDbEAEUgJ_?format=jpg&amp;name=360x360" alt="酒酔っ払いの姿" loading="lazy">
+                </figure>
+                <p class="description">酒酔っ払いの姿、酒飲みはじめ、カルーアとストゼロが好きだった</p>
+                <p class="source"><a href="https://x.com/openminogame/status/1716805520630386749/photo/2">元の投稿を見る</a></p>
+            </article>
+
+            <!-- No.017 久野ちゃまのアイコン -->
+            <article class="page" id="no-017">
+                <p class="number">No.017</p>
+                <h2>久野ちゃまのアイコン</h2>
+                <figure class="photo">
+                    <img src="https://pbs.twimg.com/media/F9NRhN-agAAn1_-?format=jpg&amp;name=360x360" alt="久野ちゃまのアイコン" loading="lazy">
+                </figure>
+                <p class="description">久野ちゃまのあいこんにつけただけ</p>
+                <p class="source"><a href="https://x.com/openminogame/status/1716805520630386749/photo/3">元の投稿を見る</a></p>
+            </article>
+
+            <!-- No.018 DELLのPCで課題する姿 -->
+            <article class="page" id="no-018">
+                <p class="number">No.018</p>
+                <h2>DELLのPCで課題する姿</h2>
+                <figure class="photo">
+                    <img src="https://pbs.twimg.com/media/F9NRdVuaUAAr-ta?format=jpg&amp;name=360x360" alt="DELLのPCで課題する姿" loading="lazy">
+                </figure>
+                <p class="description">DELLのPCで眠そうに課題してる姿</p>
+                <p class="source"><a href="https://x.com/openminogame/status/1716805454461022227/photo/1">元の投稿を見る</a></p>
+            </article>
+
+            <!-- No.019 金髪の姿 -->
+            <article class="page" id="no-019">
+                <p class="number">No.019</p>
+                <h2>金髪の姿</h2>
+                <figure class="photo">
+                    <img src="https://pbs.twimg.com/media/F9NRdV3agAA5mO8?format=jpg&amp;name=360x360" alt="金髪の姿" loading="lazy">
+                </figure>
+                <p class="description">金髪の姿、初めて染めたときに作った</p>
+                <p class="source"><a href="https://x.com/openminogame/status/1716805454461022227/photo/2">元の投稿を見る</a></p>
+            </article>
+
+            <!-- No.020 死んだときの姿 -->
+            <article class="page" id="no-020">
+                <p class="number">No.020</p>
+                <h2>死んだときの姿</h2>
+                <figure class="photo">
+                    <img src="https://pbs.twimg.com/media/F9NRdWiacAA1QzA?format=jpg&amp;name=360x360" alt="死んだときの姿" loading="lazy">
+                </figure>
+                <p class="description">ガチでやばすぎて死んだときの姿</p>
+                <p class="source"><a href="https://x.com/openminogame/status/1716805454461022227/photo/3">元の投稿を見る</a></p>
+            </article>
+
+            <!-- No.021 疲労の姿 -->
+            <article class="page" id="no-021">
+                <p class="number">No.021</p>
+                <h2>疲労の姿</h2>
+                <figure class="photo">
+                    <img src="https://pbs.twimg.com/media/F9NRdW1agAA5J1P?format=jpg&amp;name=360x360" alt="疲労の姿" loading="lazy">
+                </figure>
+                <p class="description">疲労の姿</p>
+                <p class="source"><a href="https://x.com/openminogame/status/1716805454461022227/photo/4">元の投稿を見る</a></p>
+            </article>
+
+            <!-- No.022 デフォの姿（Ver.3） -->
+            <article class="page" id="no-022">
+                <p class="number">No.022</p>
+                <h2>デフォの姿（Ver.3）</h2>
+                <figure class="photo">
+                    <img src="https://pbs.twimg.com/media/F9NRUhcbkAAy7us?format=jpg&amp;name=360x360" alt="デフォの姿（Ver.3）" loading="lazy">
+                </figure>
+                <p class="description">デフォの姿(Ver 3)</p>
+                <p class="source"><a href="https://x.com/openminogame/status/1716805308394397800/photo/1">元の投稿を見る</a></p>
+            </article>
+
+            <!-- No.023 シロちゃんのあほ毛の姿 -->
+            <article class="page" id="no-023">
+                <p class="number">No.023</p>
+                <h2>シロちゃんのあほ毛の姿</h2>
+                <figure class="photo">
+                    <img src="https://pbs.twimg.com/media/F9NRUiBbUAAleYT?format=jpg&amp;name=360x360" alt="シロちゃんのあほ毛の姿" loading="lazy">
+                </figure>
+                <p class="description">シロちゃんのあほ毛つけた姿</p>
+                <p class="source"><a href="https://x.com/openminogame/status/1716805308394397800/photo/2">元の投稿を見る</a></p>
+            </article>
+
+            <!-- No.024 巨大リクガメといる姿 -->
+            <article class="page" id="no-024">
+                <p class="number">No.024</p>
+                <h2>巨大リクガメといる姿</h2>
+                <figure class="photo">
+                    <img src="https://pbs.twimg.com/media/F9NRUiXaIAApwDU?format=jpg&amp;name=360x360" alt="巨大リクガメといる姿" loading="lazy">
+                </figure>
+                <p class="description">画像を組み合わせて、フィルターかけてなんかすごくした、巨大リクガメといる姿</p>
+                <p class="source"><a href="https://x.com/openminogame/status/1716805308394397800/photo/3">元の投稿を見る</a></p>
+            </article>
+
+            <!-- No.025 発狂の姿 -->
+            <article class="page" id="no-025">
+                <p class="number">No.025</p>
+                <h2>発狂の姿</h2>
+                <figure class="photo">
+                    <img src="https://pbs.twimg.com/media/F9NRUi2a8AAExce?format=jpg&amp;name=360x360" alt="発狂の姿" loading="lazy">
+                </figure>
+                <p class="description">発狂の姿</p>
+                <p class="source"><a href="https://x.com/openminogame/status/1716805308394397800/photo/4">元の投稿を見る</a></p>
+            </article>
+
+            <!-- No.026 ウミガメと泳いでる姿 -->
+            <article class="page" id="no-026">
+                <p class="number">No.026</p>
+                <h2>ウミガメと泳いでる姿</h2>
+                <figure class="photo">
+                    <img src="https://pbs.twimg.com/media/F9NRO1nasAAUUBD?format=jpg&amp;name=360x360" alt="ウミガメと泳いでる姿" loading="lazy">
+                </figure>
+                <p class="description">ウミガメと泳いでる姿。多分一番傑作</p>
+                <p class="source"><a href="https://x.com/openminogame/status/1716805238064365639/photo/1">元の投稿を見る</a></p>
+            </article>
+
+            <!-- No.027 ビジュアル情報処理の課題 -->
+            <article class="page" id="no-027">
+                <p class="number">No.027</p>
+                <h2>ビジュアル情報処理の課題</h2>
+                <figure class="photo">
+                    <img src="https://pbs.twimg.com/media/F9NRPlGaQAAxL_5?format=jpg&amp;name=240x240" alt="ビジュアル情報処理の課題" loading="lazy">
+                </figure>
+                <p class="description">ビジュアル情報処理の課題で何かの処理通した時の画像</p>
+                <p class="source"><a href="https://x.com/openminogame/status/1716805238064365639/photo/2">元の投稿を見る</a></p>
+            </article>
+
+            <!-- No.028 クリスマスの姿（背景なし） -->
+            <article class="page" id="no-028">
+                <p class="number">No.028</p>
+                <h2>クリスマスの姿（背景なし）</h2>
+                <figure class="photo">
+                    <img src="https://pbs.twimg.com/media/F9NRQytbEAAs1wc?format=jpg&amp;name=360x360" alt="クリスマスの姿（背景なし）" loading="lazy">
+                </figure>
+                <p class="description">クリスマスの姿（背景無し）</p>
+                <p class="source"><a href="https://x.com/openminogame/status/1716805238064365639/photo/3">元の投稿を見る</a></p>
+            </article>
+
+            <!-- No.029 ぴえんの姿 -->
+            <article class="page" id="no-029">
+                <p class="number">No.029</p>
+                <h2>ぴえんの姿</h2>
+                <figure class="photo">
+                    <img src="https://pbs.twimg.com/media/F9NRGI2bEAAFscD?format=jpg&amp;name=360x360" alt="ぴえんの姿" loading="lazy">
+                </figure>
+                <p class="description">ぴえんの姿</p>
+                <p class="source"><a href="https://x.com/openminogame/status/1716805063862321469/photo/1">元の投稿を見る</a></p>
+            </article>
+
+            <!-- No.030 蓑虫の姿 -->
+            <article class="page" id="no-030">
+                <p class="number">No.030</p>
+                <h2>蓑虫の姿</h2>
+                <figure class="photo">
+                    <img src="https://pbs.twimg.com/media/F9NRGJSbEAAwLHF?format=jpg&amp;name=360x360" alt="蓑虫の姿" loading="lazy">
+                </figure>
+                <p class="description">蓑虫の姿</p>
+                <p class="source"><a href="https://x.com/openminogame/status/1716805063862321469/photo/2">元の投稿を見る</a></p>
+            </article>
+
+            <!-- No.031 Twitterの姿 -->
+            <article class="page" id="no-031">
+                <p class="number">No.031</p>
+                <h2>Twitterの姿</h2>
+                <figure class="photo">
+                    <img src="https://pbs.twimg.com/media/F9NRGJ2bYAARM4j?format=jpg&amp;name=360x360" alt="Twitterの姿" loading="lazy">
+                </figure>
+                <p class="description">Twitterの姿</p>
+                <p class="source"><a href="https://x.com/openminogame/status/1716805063862321469/photo/3">元の投稿を見る</a></p>
+            </article>
+
+            <!-- No.032 Processingで作ったミノガメ -->
+            <article class="page" id="no-032">
+                <p class="number">No.032</p>
+                <h2>Processingで作ったミノガメ</h2>
+                <figure class="photo">
+                    <img src="https://pbs.twimg.com/media/F9NRGKPbkAAHcTX?format=jpg&amp;name=360x360" alt="Processingで作ったミノガメ" loading="lazy">
+                </figure>
+                <p class="description">Processingで作ったミノガメ</p>
+                <p class="source"><a href="https://x.com/openminogame/status/1716805063862321469/photo/4">元の投稿を見る</a></p>
+            </article>
+
+            <!-- No.033 バカンスの姿 -->
+            <article class="page" id="no-033">
+                <p class="number">No.033</p>
+                <h2>バカンスの姿</h2>
+                <figure class="photo">
+                    <img src="https://pbs.twimg.com/media/F9NRBe5aYAAx6Jo?format=jpg&amp;name=360x360" alt="バカンスの姿" loading="lazy">
+                </figure>
+                <p class="description">バカンスの姿</p>
+                <p class="source"><a href="https://x.com/openminogame/status/1716804981196828765/photo/1">元の投稿を見る</a></p>
+            </article>
+
+            <!-- No.034 野球の姿 -->
+            <article class="page" id="no-034">
+                <p class="number">No.034</p>
+                <h2>野球の姿</h2>
+                <figure class="photo">
+                    <img src="https://pbs.twimg.com/media/F9NRBfBbwAAl7RI?format=jpg&amp;name=360x360" alt="野球の姿" loading="lazy">
+                </figure>
+                <p class="description">野球の姿、たまぁ～ずユニ</p>
+                <p class="source"><a href="https://x.com/openminogame/status/1716804981196828765/photo/2">元の投稿を見る</a></p>
+            </article>
+
+            <!-- No.035 ハロウィンの姿 -->
+            <article class="page" id="no-035">
+                <p class="number">No.035</p>
+                <h2>ハロウィンの姿</h2>
+                <figure class="photo">
+                    <img src="https://pbs.twimg.com/media/F9NRBfdbYAAMB7r?format=jpg&amp;name=360x360" alt="ハロウィンの姿" loading="lazy">
+                </figure>
+                <p class="description">ハロウィンの姿</p>
+                <p class="source"><a href="https://x.com/openminogame/status/1716804981196828765/photo/3">元の投稿を見る</a></p>
+            </article>
+
+            <!-- No.036 元祖ミノガメ -->
+            <article class="page" id="no-036">
+                <p class="number">No.036</p>
+                <h2>元祖ミノガメ</h2>
+                <figure class="photo">
+                    <img src="https://pbs.twimg.com/media/F9NRBf2b0AA35nY?format=jpg&amp;name=360x360" alt="元祖ミノガメ" loading="lazy">
+                </figure>
+                <p class="description">元祖ミノガメ</p>
+                <p class="source"><a href="https://x.com/openminogame/status/1716804981196828765/photo/4">元の投稿を見る</a></p>
+            </article>
+
+            <!-- No.037 UE5で作ったミノガメ -->
+            <article class="page" id="no-037">
+                <p class="number">No.037</p>
+                <h2>UE5で作ったミノガメ</h2>
+                <figure class="photo">
+                    <img src="https://pbs.twimg.com/media/F9NOGKSbMAAN5Fa?format=png&amp;name=small" alt="UE5で作ったミノガメ" loading="lazy">
+                </figure>
+                <p class="description">UE5で無理矢理作ったミノガメ</p>
+                <p class="source"><a href="https://x.com/openminogame/status/1716801856872358264/photo/1">元の投稿を見る</a></p>
+            </article>
+            </section>
+
+        </div>
+    </main>
+
+</body>
+</html>
