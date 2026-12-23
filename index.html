@@ -143,6 +143,16 @@
             margin-left: auto;
         }
 
+        .timeline-fallback {
+            margin: 14px 0 0;
+            font-size: 17px;
+        }
+
+        .timeline-fallback a {
+            color: #17324a;
+            font-weight: bold;
+        }
+
         @media (max-width: 768px) {
             .navbar {
                 gap: 32px;
@@ -218,11 +228,14 @@
             </section>
         </div>
 
-        <section class="card latest-post" aria-labelledby="latest-post-heading">
-            <h2 id="latest-post-heading">Latest post</h2>
+        <section class="card latest-post" aria-labelledby="latest-posts-heading">
+            <h2 id="latest-posts-heading">Latest posts</h2>
 
-            <!-- 公式ウィジェット（軽量化版） -->
-            <blockquote class="twitter-tweet"><p lang="ja" dir="ltr">Museくんすごいですねぇー</p>&mdash; ミノガメ (@openminogame) <a href="https://twitter.com/openminogame/status/2135714640063774937?ref_src=twsrc%5Etfw">December 23, 2026</a></blockquote> <script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
+            <!-- X公式のプロフィールタイムライン埋め込み（最新3件） -->
+            <a class="twitter-timeline" data-tweet-limit="3" data-chrome="noheader nofooter noborders" href="https://twitter.com/openminogame?ref_src=twsrc%5Etfw">Posts by openminogame</a>
+            <script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
+
+            <p class="timeline-fallback">表示されない場合は <a href="https://x.com/openminogame">@openminogame</a> を見てね。</p>
         </section>
 
     </main>
