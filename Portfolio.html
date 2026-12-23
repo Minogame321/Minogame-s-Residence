@@ -3,237 +3,326 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ミノガメの住処</title>
+    <meta name="description" content="ミノガメの制作物まとめ。深層強化学習の格ゲーAIや、Unity・Siv3D・Processing・UE5で作ったゲームなど。">
+    <title>Portfolio | ミノガメの住処</title>
+
     <style>
+        * {
+            box-sizing: border-box;
+        }
+
         body {
             margin: 0;
-            font-family: Arial, sans-serif;
-            text-align: center;
+            font-family: Arial, "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
             background-color: #3380c8;
-            width: 100%;
+            color: #17324a;
         }
-        .header {
-            background: url('headimage.png') no-repeat center;
-            background-size: contain; /* 画像が画面に収まるように調整 */
-            background-position: center;
-            height: 400px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
+
         .navbar {
             display: flex;
-            justify-content: space-around;
-            padding: 15px 20px;
-            background-color: #3380c8;
-            color: white;
+            justify-content: center;
+            gap: 48px;
+            padding: 18px 20px;
+            font-size: 28px;
             font-weight: bold;
-            width: 100%;
-            font-size: 60px; /* Navbarの文字サイズ */
         }
+
         .navbar a {
             color: white;
             text-decoration: none;
         }
-        .navbar a:hover {
-            color: blue; /* マウスオーバー時に青くなる */
+
+        .navbar a:hover,
+        .navbar a:focus-visible {
+            color: #d9f99d;
+            text-decoration: underline;
         }
+
+        .navbar a[aria-current="page"] {
+            text-decoration: underline;
+            text-underline-offset: 6px;
+        }
+
         .content {
-            background-color: #3380c8;
-            padding: 20px;
+            width: min(900px, calc(100% - 32px));
+            margin: 0 auto;
+            padding: 8px 0 40px;
+            display: grid;
+            gap: 20px;
+        }
+
+        .hero,
+        .project {
+            background-color: lightgreen;
+            border-radius: 16px;
+            padding: 28px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
+        }
+
+        .hero {
+            text-align: center;
+        }
+
+        .hero-image {
+            display: block;
+            width: 100%;
+            height: 220px;
+            object-fit: contain;
+            margin-bottom: 8px;
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 52px;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            margin: 12px 0 0;
+            font-size: 20px;
+            line-height: 1.6;
+        }
+
+        .project h2 {
+            margin: 0 0 16px;
+            font-size: 34px;
+            line-height: 1.3;
+            text-align: center;
+        }
+
+        .project p {
+            margin: 14px 0 0;
+            font-size: 19px;
+            line-height: 1.7;
+        }
+
+        .project .note {
+            font-size: 16px;
+        }
+
+        .project a {
+            color: #1d4ed8;
+        }
+
+        .links {
             display: flex;
             flex-wrap: wrap;
-            justify-content: center;
-            gap: 20px;
-            width: 90%;
+            gap: 10px;
+            margin-top: 18px;
+        }
+
+        .links a {
+            display: inline-block;
+            border: 1px solid rgba(23, 50, 74, 0.45);
+            border-radius: 999px;
+            padding: 7px 16px;
+            background-color: rgba(255, 255, 255, 0.45);
+            color: #17324a;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .links a:hover,
+        .links a:focus-visible {
+            background-color: rgba(255, 255, 255, 0.8);
+            text-decoration: underline;
+        }
+
+        .youtube-container {
+            width: min(700px, 100%);
             margin: 0 auto;
+            aspect-ratio: 16 / 9;
         }
-        .profile, .twitter-container {
-            background-color: lightgreen;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            padding: 20px;
-            margin: 20px;
+
+        .youtube-container iframe {
+            display: block;
+            width: 100%;
+            height: 100%;
+            border: 0;
             border-radius: 10px;
-            width: 40%;
-            min-width: 300px;
-        }
-        .footer {
-            background-color: #3380c8;
-            color: white;
-            padding: 10px; 
-            font-size:40px;
-            width: 100%;
-        }
-        .twitter-container {
-            padding: 20px;
-        }
-        #twitter {
-            width: 100%;
-        }
-        .twitter-timeline {
-            width: 100% !important;
         }
 
-        /* ここから個別に大きくする */
-        h2 {
-            font-size: 50px; /* Profileのタイトルを大きく */
+        .images-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+            margin-top: 16px;
         }
-        p {
-            font-size: 24px; /* 各プロフィールのテキストを大きく */
-        }
-        strong {
-            font-size: 24px; /* strong部分を少し大きく */
-        }
-
-.images-container img {
-    width: 100%; /* 親要素に合わせて幅を100%に設定 */
-    max-width: 500px; /* 最大幅を500pxに設定（お好みで調整） */
-    height: auto; /* 高さは自動で調整 */
-}
 
         .images-container img {
-            width: 45%; /* 各画像の幅を設定 */
-            max-width: 500px; /* 最大幅を設定 */
-            height: auto; /* 高さは自動調整 */
+            display: block;
+            width: 100%;
+            height: auto;
+            border-radius: 10px;
         }
 
-/* YouTube動画のレスポンシブ対応 */
-.youtube-container {
-    position: relative;
-    width: 100%; /* 幅を100%にして親要素に合わせる */
-    padding-bottom: 56.25%; /* 16:9のアスペクト比を保つために高さを調整 */
-    height: 0; /* 高さは0に設定 */
-    overflow: hidden;
-    max-width: 700px; /* 最大幅を設定 */
-    margin: 0 auto; /* 中央揃え */
-}
+        .tweet-container {
+            text-align: center;
+        }
 
-.youtube-container iframe {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%; /* 幅を100%に設定 */
-    height: 100%; /* 高さを100%に設定 */
-}
+        .tweet-container .twitter-tweet {
+            margin-right: auto;
+            margin-left: auto;
+        }
 
-/* スマートフォンやタブレット用のスタイル */
-@media (max-width: 768px) {
-    .youtube-container {
-        padding-bottom: 56.25%; /* アスペクト比を維持しつつ高さを調整 */
-        max-width: 100%; /* 最大幅を100%に調整 */
-    }
-}
+        @media (max-width: 768px) {
+            .navbar {
+                gap: 32px;
+                font-size: 22px;
+            }
 
+            .hero,
+            .project {
+                padding: 22px;
+            }
+
+            .hero-image {
+                height: 160px;
+            }
+
+            h1 {
+                font-size: 38px;
+            }
+
+            .hero p {
+                font-size: 17px;
+            }
+
+            .project h2 {
+                font-size: 27px;
+            }
+
+            .project p {
+                font-size: 17px;
+            }
+
+            .images-container {
+                grid-template-columns: 1fr;
+            }
+        }
     </style>
 </head>
+
 <body>
 
-    <div class="navbar">
-        <a href="https://minogame321.github.io/Minogame-s-Residence/index.html"><div>Home</div></a>
-        <a href="https://minogame321.github.io/Minogame-s-Residence/Portfolio.html"><div>Portfolio</div></a>
-    </div>
-    <div class="header">
-    </div>
-    <h1 style="color: white;">Portfolio</h1>
-    <div class="content">
-        <div class="profile">
-<h2>Dueling DDQN 格ゲーAI</h2>
+    <nav class="navbar" aria-label="メインナビゲーション">
+        <a href="./">Home</a>
+        <a href="Portfolio.html" aria-current="page">Portfolio</a>
+    </nav>
+
+    <main class="content">
+
+        <header class="hero">
+            <img class="hero-image" src="headimage.png" alt="">
+            <h1>Portfolio</h1>
+            <p>深層強化学習とゲーム制作の制作物まとめ。</p>
+        </header>
+
+        <section class="project" aria-labelledby="dueling-ddqn-heading">
+            <h2 id="dueling-ddqn-heading">Dueling DDQN 格ゲーAI</h2>
+
             <div class="youtube-container">
-                
-                <!-- YouTube 埋め込み -->
-                <iframe src="https://www.youtube.com/embed/wqmeoq0IO9g" title="DRLSPS2023 FightingICEにおけるDueling DDQNエージェント" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                <iframe src="https://www.youtube.com/embed/wqmeoq0IO9g" title="DRLSPS2023 FightingICEにおけるDueling DDQNエージェント" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
             </div>
-            <p><strong>東大松尾研主催の<a style="color:blue" href="https://deeplearning.jp/drl-course-2023sp/">深層強化学習スプリングセミナー2023</a>に参加</p>
+
+            <p><strong>東大松尾研主催の<a href="https://deeplearning.jp/drl-course-2023sp/">深層強化学習スプリングセミナー2023</a>に参加</strong></p>
             <p>講義で扱ったDueling DDQNを用いて格ゲーAIを作成。</p>
             <p>映像のP1が作ったAI</p>
-            <p style="color:blue"><a href="https://github.com/Minogame321/DRL_SPS_FightingICE">Github</a></p>
             <p>優秀賞ももらう↧</p>
-            <div class="images-container">
-                <img src="DRLSP.png" alt="Image A">
-                <img src="DRLSPyusyuu.png" alt="Image B">
-            </div>
-        </div>
-    </div>
 
-    <div class="content">
-        <div class="profile">
-<h2>Unity 2D shooting</h2>
+            <div class="images-container">
+                <img src="DRLSP.png" alt="深層強化学習スプリングセミナー2023の画像">
+                <img src="DRLSPyusyuu.png" alt="優秀賞の画像">
+            </div>
+
+            <div class="links">
+                <a href="https://github.com/Minogame321/DRL_SPS_FightingICE">Github</a>
+            </div>
+        </section>
+
+        <section class="project" aria-labelledby="unity-2d-shooting-heading">
+            <h2 id="unity-2d-shooting-heading">Unity 2D shooting</h2>
 
             <div class="youtube-container">
-                
-                <!-- YouTube 埋め込み -->
-                <iframe src="https://www.youtube.com/embed/BIsuC9a6O4M" title="Unity 2D shooting プレイ映像" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                <iframe src="https://www.youtube.com/embed/BIsuC9a6O4M" title="Unity 2D shooting プレイ映像" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
             </div>
+
             <p>初めてゲームエンジンを使ってゼロから作ったゲーム</p>
             <p>流行りの生成系AIでキャラクター全部作ったなぁ</p>
             <p>デクス<a href="https://twitter.com/roax_uec19">@roax_uec19</a>と共に作成</p>
-            <p><a href="https://drive.google.com/file/d/1ifbNK6gJRCWolLY810g88Qq8qhVkCHWy/view?usp=sharing">プロジェクトファイル</a></p>
-            <p><a href="https://github.com/Minogame321/2Dshooting">Github</a></p>
-        </div>
-    </div>
 
-    <div class="content">
-        <div class="profile">
-<h2>Item Rescue</h2>
-            <div class="youtube-container">
-                
-                <!-- YouTube 埋め込み -->
-                <iframe src="https://www.youtube.com/embed/Fwhusn2Oasg" title="Item Rescue" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            <div class="links">
+                <a href="https://drive.google.com/file/d/1ifbNK6gJRCWolLY810g88Qq8qhVkCHWy/view?usp=sharing">プロジェクトファイル</a>
+                <a href="https://github.com/Minogame321/2Dshooting">Github</a>
             </div>
+        </section>
+
+        <section class="project" aria-labelledby="item-rescue-heading">
+            <h2 id="item-rescue-heading">Item Rescue</h2>
+
+            <div class="youtube-container">
+                <iframe src="https://www.youtube.com/embed/Fwhusn2Oasg" title="Item Rescue" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+
             <p>デクス<a href="https://twitter.com/roax_uec19">@roax_uec19</a>と参加した<a href="https://siv3d.github.io/ja-jp/event/gamejam/">Bnscup2023</a>の時に作成</p>
             <p>オブジェクト指向とクラス継承の活用で物理エンジンの導入がとても簡単にできたのが一番の思い出</p>
-            <p style="font-size: 16px;">(物理エンジンを使いやすくライブラリ化したデクスには感謝しかない)</p>
+            <p class="note">(物理エンジンを使いやすくライブラリ化したデクスには感謝しかない)</p>
             <p>味方を追いかけている大量の敵を倒すと、回復アイテムと爆弾を落としてくれて、それをうまく使いながら高得点を目指していくゲーム</p>
-            <p><a href="https://drive.google.com/file/d/1TxnRP6WJYmzL1yLPOOkrx1CcGZfdPY_D/view?usp=sharing">プロジェクトファイル</a></p>
-            <p style="font-size: 16px;">（ビルドにはBulletが必要(<a href="https://qiita.com/tas9n/items/522312d04013f3512f33">ここ</a>を参考)）</p>
-            <p><a href="https://github.com/Minogame321/ItemRescue">Github</a></p>
-        </div>
-    </div>
+            <p class="note">（ビルドにはBulletが必要(<a href="https://qiita.com/tas9n/items/522312d04013f3512f33">ここ</a>を参考)）</p>
 
-    <div class="content">
-        <div class="profile">
-<h2>Universe Shooter</h2>
-            <div class="youtube-container">
-                
-                <!-- YouTube 埋め込み -->
-                <iframe src="https://www.youtube.com/embed/VWON5OOYfOA" title="3D shooting" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            <div class="links">
+                <a href="https://drive.google.com/file/d/1TxnRP6WJYmzL1yLPOOkrx1CcGZfdPY_D/view?usp=sharing">プロジェクトファイル</a>
+                <a href="https://github.com/Minogame321/ItemRescue">Github</a>
             </div>
+        </section>
+
+        <section class="project" aria-labelledby="universe-shooter-heading">
+            <h2 id="universe-shooter-heading">Universe Shooter</h2>
+
+            <div class="youtube-container">
+                <iframe src="https://www.youtube.com/embed/VWON5OOYfOA" title="3D shooting" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+
             <p>ビジュアル情報処理の最終課題で提出した、Processingの３Dシューティングゲーム</p>
             <p>ただ出てくるUFOを打ち落としてスコアを多く獲得するゲーム。たまに金のUFOが出てくる。</p>
-            <p><a href="https://github.com/Minogame321/3Dshooting">Github</a></p>
-        </div>
-    </div>
 
-    <div class="content">
-        <div class="profile">
-<h2>Universe Shooter　UE5 ver</h2>
-            <div class="youtube-container">
-                
-                <!-- YouTube 埋め込み -->
-                <iframe src="https://www.youtube.com/embed/Doe541arJWI" title="3D shooting UE5" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            <div class="links">
+                <a href="https://github.com/Minogame321/3Dshooting">Github</a>
             </div>
+        </section>
+
+        <section class="project" aria-labelledby="universe-shooter-ue5-heading">
+            <h2 id="universe-shooter-ue5-heading">Universe Shooter　UE5 ver</h2>
+
+            <div class="youtube-container">
+                <iframe src="https://www.youtube.com/embed/Doe541arJWI" title="3D shooting UE5" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+
             <p>上の３DシューティングゲームをUE５で焼き直した</p>
             <p>音楽とSEも新たにつく</p>
-            <p><a href="https://github.com/Minogame321/3Dshooting-UE5-">Github</a></p>
-        </div>
-    </div>
-    <div class="content">
-        <div class="profile">
-<h2>Rescue From Zombie(仮)</h2>
-<div style="text-align: center;">
-<blockquote class="twitter-tweet" data-media-max-width="560"><p lang="ja" dir="ltr">モーション追加（やられとか）<br>やられ時にストップするように <a href="https://t.co/9isXJoQPxW">pic.twitter.com/9isXJoQPxW</a></p>&mdash; ミノガメ (@openminogame) <a href="https://twitter.com/openminogame/status/2006737637193994291?ref_src=twsrc%5Etfw">January 1, 2026</a></blockquote> 
-    <script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
+
+            <div class="links">
+                <a href="https://github.com/Minogame321/3Dshooting-UE5-">Github</a>
+            </div>
+        </section>
+
+        <section class="project" aria-labelledby="rescue-from-zombie-heading">
+            <h2 id="rescue-from-zombie-heading">Rescue From Zombie(仮)</h2>
+
+            <div class="tweet-container">
+                <blockquote class="twitter-tweet" data-media-max-width="560"><p lang="ja" dir="ltr">モーション追加（やられとか）<br>やられ時にストップするように <a href="https://t.co/9isXJoQPxW">pic.twitter.com/9isXJoQPxW</a></p>&mdash; ミノガメ (@openminogame) <a href="https://twitter.com/openminogame/status/2006737637193994291?ref_src=twsrc%5Etfw">January 1, 2026</a></blockquote>
+                <script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
+            </div>
 
             <p>2025年年末あたりに急にモチベが上がって作成開始</p>
-            <p><a href="https://github.com/Minogame321/RescueFromZombie">Github</a></p>
-　　　　　 <p><a href="https://github.com/Minogame321/RescueFromZombie">作成記（工事中）</a></p>
 
-</div>
+            <div class="links">
+                <a href="https://github.com/Minogame321/RescueFromZombie">Github</a>
+                <a href="https://github.com/Minogame321/RescueFromZombie">作成記（工事中）</a>
+            </div>
+        </section>
 
-    </div>
+    </main>
+
 </body>
 </html>
-
