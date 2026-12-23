@@ -1,0 +1,85 @@
+// ============================================================
+// 全ページ共通ヘッダー
+// ============================================================
+// 使い方:
+// 各ページの <body> の先頭に、次の1行を置く。
+//   <script src="header.js"></script>
+//
+// ページを増やすときは、下の links に1行足すだけでよい。
+// 例: { label: "Blog", href: "Blog.html" },
+//
+// 現在開いているページのリンクには、自動で下線が付く。
+// ============================================================
+
+(function () {
+    "use strict";
+
+    // ヘッダーに表示するリンク一覧。順番もここで決まる。
+    var links = [
+        { label: "Home", href: "./" },
+        { label: "Portfolio", href: "Portfolio.html" },
+        { label: "ミノガメ図鑑", href: "Zukan.html" }
+    ];
+
+    // ヘッダーの見た目。色や文字サイズを変えたいときはここを触る。
+    var style = document.createElement("style");
+    style.textContent = [
+        ".navbar {",
+        "    display: flex;",
+        "    justify-content: center;",
+        "    flex-wrap: wrap;",
+        "    gap: 14px 48px;",
+        "    padding: 18px 20px;",
+        "    font-size: 28px;",
+        "    font-weight: bold;",
+        "}",
+        ".navbar a {",
+        "    color: white;",
+        "    text-decoration: none;",
+        "}",
+        ".navbar a:hover,",
+        ".navbar a:focus-visible {",
+        "    color: #d9f99d;",
+        "    text-decoration: underline;",
+        "}",
+        ".navbar a[aria-current=\"page\"] {",
+        "    text-decoration: underline;",
+        "    text-underline-offset: 6px;",
+        "}",
+        "@media (max-width: 768px) {",
+        "    .navbar {",
+        "        gap: 10px 28px;",
+        "        font-size: 22px;",
+        "    }",
+        "}"
+    ].join("\n");
+    document.head.appendChild(style);
+
+    // 現在のページ名を取り出す。トップページは index.html として扱う。
+    var currentPage = window.location.pathname.split("/").pop() || "index.html";
+
+    // ナビゲーション本体を作る。
+    var nav = document.createElement("nav");
+    nav.className = "navbar";
+    nav.setAttribute("aria-label", "メインナビゲーション");
+
+    links.forEach(function (link) {
+        var a = document.createElement("a");
+        a.href = link.href;
+        a.textContent = link.label;
+
+        // Home はトップページ（./ または index.html）で現在地にする。
+        var isCurrent =
+            (link.href === "./" && currentPage === "index.html") ||
+            link.href === currentPage;
+        if (isCurrent) {
+            a.setAttribute("aria-current", "page");
+        }
+
+        nav.appendChild(a);
+    });
+
+    // このスクリプトが置かれた場所にヘッダーを差し込む。
+    var script = document.currentScript;
+    script.parentNode.insertBefore(nav, script);
+})();

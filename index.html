@@ -18,25 +18,6 @@
             color: #17324a;
         }
 
-        .navbar {
-            display: flex;
-            justify-content: center;
-            gap: 48px;
-            padding: 18px 20px;
-            font-size: 28px;
-            font-weight: bold;
-        }
-
-        .navbar a {
-            color: white;
-            text-decoration: none;
-        }
-
-        .navbar a:hover,
-        .navbar a:focus-visible {
-            color: #d9f99d;
-            text-decoration: underline;
-        }
 
         .content {
             width: min(960px, calc(100% - 32px));
@@ -145,11 +126,6 @@
 
 
         @media (max-width: 768px) {
-            .navbar {
-                gap: 32px;
-                font-size: 22px;
-            }
-
             .hero,
             .card {
                 padding: 22px;
@@ -185,11 +161,8 @@
 
 <body>
 
-    <nav class="navbar" aria-label="メインナビゲーション">
-        <a href="./">Home</a>
-        <a href="Portfolio.html">Portfolio</a>
-        <a href="Zukan.html">Zukan</a>
-    </nav>
+    <!-- 全ページ共通ヘッダー。リンクの追加・変更は header.js で行う -->
+    <script src="header.js"></script>
 
     <main class="content">
 
@@ -219,6 +192,13 @@
                 <a class="portfolio-link" href="Portfolio.html">Portfolioを見る →</a>
             </section>
         </div>
+
+        <!-- ミノガメ図鑑への案内枠。ここ全体が図鑑ページへのリンク -->
+        <section class="card" aria-labelledby="zukan-heading">
+            <h2 id="zukan-heading">ミノガメ図鑑</h2>
+            <p>歴代ミノガメ、全37種の姿を図鑑にまとめました。</p>
+            <a class="portfolio-link" href="Zukan.html">ミノガメ図鑑を見る →</a>
+        </section>
 
         <section class="card latest-post" aria-labelledby="latest-posts-heading">
             <h2 id="latest-posts-heading">Latest posts</h2>

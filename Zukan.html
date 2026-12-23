@@ -47,27 +47,6 @@
             color: var(--ink);
         }
 
-        /* 上部のナビゲーション */
-        .navbar {
-            display: flex;
-            justify-content: center;
-            flex-wrap: wrap;
-            gap: 20px 48px;
-            padding: 18px 20px;
-            font-size: 28px;
-            font-weight: bold;
-        }
-
-        .navbar a {
-            color: white;
-            text-decoration: none;
-        }
-
-        .navbar a:hover,
-        .navbar a:focus-visible {
-            color: #d9f99d;
-            text-decoration: underline;
-        }
 
         /* ページ全体の幅 */
         .content {
@@ -204,7 +183,8 @@
             border-radius: 12px;
         }
 
-        .photo img {
+        .photo img,
+        .photo video {
             display: block;
             width: 100%;
             height: 100%;
@@ -233,11 +213,6 @@
            画面が狭いときは、リストを上、図鑑ページを下にする
            ======================================================== */
         @media (max-width: 820px) {
-            .navbar {
-                gap: 14px 28px;
-                font-size: 22px;
-            }
-
             .cover h1 {
                 font-size: 38px;
             }
@@ -272,12 +247,8 @@
 
 <body>
 
-    <!-- 上部のナビゲーション。リンクを増やすときはここに <a> を足す -->
-    <nav class="navbar" aria-label="メインナビゲーション">
-        <a href="./">Home</a>
-        <a href="Portfolio.html">Portfolio</a>
-        <a href="Zukan.html" aria-current="page">Zukan</a>
-    </nav>
+    <!-- 全ページ共通ヘッダー。リンクの追加・変更は header.js で行う -->
+    <script src="header.js"></script>
 
     <main class="content">
 
@@ -370,7 +341,8 @@
                 <p class="number">No.003</p>
                 <h2>ラップミノガメ</h2>
                 <figure class="photo">
-                    <img src="https://pbs.twimg.com/ext_tw_video_thumb/1846260847062274309/pu/img/TaHttj3VIjqkTx4d.jpg" alt="ラップミノガメ" loading="lazy">
+                    <!-- 動画ファイルは zukan フォルダに置く。poster は再生前に見える画像 -->
+                    <video src="zukan/rap-minogame.mp4" poster="https://pbs.twimg.com/ext_tw_video_thumb/1846260847062274309/pu/img/TaHttj3VIjqkTx4d.jpg" controls preload="metadata"></video>
                 </figure>
                 <p class="description">動画作れるAIが話題になったときに作ったラップミノガメ</p>
                 <p class="source"><a href="https://x.com/openminogame/status/1846260847062274309/video/2">元の動画を見る</a></p>
@@ -623,7 +595,7 @@
                 <p class="number">No.026</p>
                 <h2>ウミガメと泳いでる姿</h2>
                 <figure class="photo">
-                    <img src="https://pbs.twimg.com/media/F9NRO1nasAAUUBD?format=jpg&amp;name=360x360" alt="ウミガメと泳いでる姿" loading="lazy">
+                    <img src="zukan/umigame.png" alt="ウミガメと泳いでる姿" loading="lazy">
                 </figure>
                 <p class="description">ウミガメと泳いでる姿。多分一番傑作</p>
                 <p class="source"><a href="https://x.com/openminogame/status/1716805238064365639/photo/1">元の投稿を見る</a></p>
