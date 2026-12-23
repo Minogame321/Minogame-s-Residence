@@ -3,35 +3,28 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="深層強化学習とゲーム制作が好きな人の、ゆるい住処。">
     <title>ミノガメの住処</title>
 
     <style>
-        body {
-            margin: 0;
-            font-family: Arial, sans-serif;
-            text-align: center;
-            background-color: #3380c8;
-            width: 100%;
+        * {
+            box-sizing: border-box;
         }
 
-        .header {
-            background: url('headimage.png') no-repeat center;
-            background-size: contain;
-            height: 400px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
+        body {
+            margin: 0;
+            font-family: Arial, "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+            background-color: #3380c8;
+            color: #17324a;
         }
 
         .navbar {
             display: flex;
-            justify-content: space-around;
-            padding: 15px 20px;
-            background-color: #3380c8;
-            color: white;
+            justify-content: center;
+            gap: 48px;
+            padding: 18px 20px;
+            font-size: 28px;
             font-weight: bold;
-            width: 100%;
-            font-size: 60px;
         }
 
         .navbar a {
@@ -39,58 +32,151 @@
             text-decoration: none;
         }
 
-        .navbar a:hover {
-            color: blue;
+        .navbar a:hover,
+        .navbar a:focus-visible {
+            color: #d9f99d;
+            text-decoration: underline;
         }
 
         .content {
-            background-color: #3380c8;
-            padding: 20px;
+            width: min(960px, calc(100% - 32px));
+            margin: 0 auto;
+            padding: 8px 0 40px;
+            display: grid;
+            gap: 20px;
+        }
+
+        .hero,
+        .card {
+            background-color: lightgreen;
+            border-radius: 16px;
+            padding: 28px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
+        }
+
+        .hero {
+            text-align: center;
+        }
+
+        .hero-image {
+            display: block;
+            width: 100%;
+            height: 260px;
+            object-fit: contain;
+            margin-bottom: 8px;
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 52px;
+            line-height: 1.2;
+        }
+
+        .tagline {
+            margin: 12px 0 0;
+            font-size: 22px;
+            line-height: 1.6;
+        }
+
+        .tags {
             display: flex;
             flex-wrap: wrap;
             justify-content: center;
+            gap: 8px;
+            margin: 20px 0 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        .tags li {
+            border: 1px solid rgba(23, 50, 74, 0.45);
+            border-radius: 999px;
+            padding: 5px 14px;
+            font-size: 16px;
+            font-weight: bold;
+            background-color: rgba(255, 255, 255, 0.35);
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
             gap: 20px;
-            width: 90%;
-            margin: 0 auto;
         }
 
-        .profile,
-        .twitter-container {
-            background-color: lightgreen;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            padding: 20px;
-            margin: 20px;
-            border-radius: 10px;
-            max-width: 600px;
-            flex: 1 1 45%;
+        .card h2 {
+            margin: 0 0 14px;
+            font-size: 36px;
+            line-height: 1.2;
         }
 
-        h2 {
-            font-size: 50px;
+        .card p {
+            margin: 0;
+            font-size: 21px;
+            line-height: 1.7;
         }
 
-        p {
-            font-size: 35px;
+        .card .label {
+            color: #c2410c;
+            font-weight: bold;
+        }
+
+        .portfolio-link {
+            display: inline-block;
+            margin-top: 6px;
+            color: #17324a;
+            font-size: 21px;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .portfolio-link:hover,
+        .portfolio-link:focus-visible {
+            text-decoration: underline;
+        }
+
+        .latest-post {
+            text-align: center;
+        }
+
+        .latest-post .twitter-tweet {
+            margin-right: auto;
+            margin-left: auto;
         }
 
         @media (max-width: 768px) {
             .navbar {
-                font-size: 40px;
+                gap: 32px;
+                font-size: 22px;
             }
 
-            h2 {
-                font-size: 35px;
+            .hero,
+            .card {
+                padding: 22px;
             }
 
-            p {
-                font-size: 20px;
+            .hero-image {
+                height: 180px;
             }
 
-            .profile,
-            .twitter-container {
-                width: 90%;
+            h1 {
+                font-size: 38px;
+            }
+
+            .tagline {
+                font-size: 18px;
+            }
+
+            .cards {
+                grid-template-columns: 1fr;
+            }
+
+            .card h2 {
+                font-size: 30px;
+            }
+
+            .card p,
+            .portfolio-link {
+                font-size: 18px;
             }
         }
     </style>
@@ -98,32 +184,48 @@
 
 <body>
 
-    <div class="navbar">
-        <a href="https://minogame321.github.io/Minogame-s-Residence/index.html">Home</a>
-        <a href="https://minogame321.github.io/Minogame-s-Residence/Portfolio.html">Portfolio</a>
-    </div>
+    <nav class="navbar" aria-label="メインナビゲーション">
+        <a href="index.html">Home</a>
+        <a href="Portfolio.html">Portfolio</a>
+    </nav>
 
-    <div class="header"></div>
+    <main class="content">
 
-    <div class="content">
+        <header class="hero">
+            <img class="hero-image" src="headimage.png" alt="">
+            <h1>ミノガメの住処</h1>
+            <p class="tagline">深層強化学習とゲーム制作が好きな人の、ゆるい住処。</p>
+            <ul class="tags" aria-label="趣味">
+                <li>深層強化学習</li>
+                <li>ゲーム制作</li>
+                <li>プロ野球(De)</li>
+                <li>新日本プロレス</li>
+            </ul>
+        </header>
 
-        <div class="profile">
-            <h2>Profile</h2>
-　　　　　　<p><strong style="color: orange;">出歴</strong></p>
+        <div class="cards">
+            <section class="card" aria-labelledby="profile-heading">
+                <h2 id="profile-heading">Profile</h2>
+                <p><span class="label">出歴</span><br>
+                電気通信大学大学院<br>
+                情報学専攻 卒</p>
+            </section>
 
-            <p>電気通信大学大学院 情報学専攻　卒</p>
-            <p><strong style="color: orange;">趣味等</strong></p>
-            <p>深層強化学習 / ゲーム制作 / ゲーム / プロ野球(De) / 新日本プロレス 等...</p>
+            <section class="card" aria-labelledby="portfolio-heading">
+                <h2 id="portfolio-heading">Portfolio</h2>
+                <p>作ったもの一覧へ</p>
+                <a class="portfolio-link" href="Portfolio.html">Portfolioを見る →</a>
+            </section>
         </div>
 
-        <div class="twitter-container">
-            <h2>X(不定期更新)</h2>
+        <section class="card latest-post" aria-labelledby="latest-post-heading">
+            <h2 id="latest-post-heading">Latest post</h2>
 
             <!-- 公式ウィジェット（軽量化版） -->
-<blockquote class="twitter-tweet"><p lang="ja" dir="ltr">Museくんすごいですねぇー</p>&mdash; ミノガメ (@openminogame) <a href="https://twitter.com/openminogame/status/2135714640063774937?ref_src=twsrc%5Etfw">December 23, 2026</a></blockquote> <script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
-        </div>
+            <blockquote class="twitter-tweet"><p lang="ja" dir="ltr">Museくんすごいですねぇー</p>&mdash; ミノガメ (@openminogame) <a href="https://twitter.com/openminogame/status/2135714640063774937?ref_src=twsrc%5Etfw">December 23, 2026</a></blockquote> <script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
+        </section>
 
-    </div>
+    </main>
 
 </body>
 </html>
