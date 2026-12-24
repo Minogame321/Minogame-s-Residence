@@ -127,13 +127,22 @@
             display: block;
             color: inherit;
             text-decoration: none;
-            transition: transform 0.15s ease, box-shadow 0.15s ease;
+            /* ボタンらしく見せる奥行き：下に厚みのある影と、上の明るい縁 */
+            border: 2px solid rgba(23, 50, 74, 0.35);
+            box-shadow: 0 6px 0 rgba(23, 50, 74, 0.45), 0 14px 24px rgba(0, 0, 0, 0.22), inset 0 2px 0 rgba(255, 255, 255, 0.55);
+            transition: transform 0.12s ease, box-shadow 0.12s ease;
         }
 
         .card-link:hover,
         .card-link:focus-visible {
-            transform: translateY(-3px);
-            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.2);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 0 rgba(23, 50, 74, 0.45), 0 18px 28px rgba(0, 0, 0, 0.24), inset 0 2px 0 rgba(255, 255, 255, 0.55);
+        }
+
+        /* 押したときは沈む */
+        .card-link:active {
+            transform: translateY(4px);
+            box-shadow: 0 2px 0 rgba(23, 50, 74, 0.45), 0 6px 12px rgba(0, 0, 0, 0.2), inset 0 2px 0 rgba(255, 255, 255, 0.4);
         }
 
         .card-link:focus-visible {
