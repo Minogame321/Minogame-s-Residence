@@ -121,6 +121,35 @@
             text-decoration: underline;
         }
 
+        /* カード全体がリンクのカード（Portfolio・ミノガメ図鑑） */
+        .card-link {
+            position: relative;
+            display: block;
+            color: inherit;
+            text-decoration: none;
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .card-link:hover,
+        .card-link:focus-visible {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.2);
+        }
+
+        .card-link:focus-visible {
+            outline: 3px solid #17324a;
+            outline-offset: 3px;
+        }
+
+        /* カード右下の矢印 */
+        .card-link .arrow {
+            position: absolute;
+            right: 22px;
+            bottom: 14px;
+            font-size: 28px;
+            font-weight: bold;
+        }
+
         .latest-post {
             text-align: center;
         }
@@ -192,19 +221,20 @@
                 情報学専攻 卒</p>
             </section>
 
-            <section class="card" aria-labelledby="portfolio-heading">
+            <!-- カード全体がPortfolioページへのリンク -->
+            <a class="card card-link" href="Portfolio.html" aria-labelledby="portfolio-heading">
                 <h2 id="portfolio-heading">Portfolio</h2>
                 <p>作ったもの一覧へ</p>
-                <a class="portfolio-link" href="Portfolio.html">Portfolioを見る →</a>
-            </section>
+                <span class="arrow" aria-hidden="true">→</span>
+            </a>
         </div>
 
         <!-- ミノガメ図鑑への案内枠。ここ全体が図鑑ページへのリンク -->
-        <section class="card" aria-labelledby="zukan-heading">
+        <a class="card card-link" href="Zukan.html" aria-labelledby="zukan-heading">
             <h2 id="zukan-heading">ミノガメ図鑑</h2>
             <p>歴代ミノガメ、全37種の姿を図鑑にまとめました。</p>
-            <a class="portfolio-link" href="Zukan.html">ミノガメ図鑑を見る →</a>
-        </section>
+            <span class="arrow" aria-hidden="true">→</span>
+        </a>
 
         <section class="card latest-post" aria-labelledby="latest-posts-heading">
             <h2 id="latest-posts-heading">Latest posts</h2>
