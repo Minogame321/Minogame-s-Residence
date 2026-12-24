@@ -90,6 +90,22 @@
             gap: 20px;
         }
 
+        /* リンク先カードをまとめる枠 */
+        .link-frame {
+            border: 3px dashed rgba(255, 255, 255, 0.75);
+            border-radius: 20px;
+            padding: 14px;
+            display: grid;
+            gap: 16px;
+        }
+
+        .link-frame-label {
+            color: #fff;
+            font-weight: bold;
+            font-size: 15px;
+            letter-spacing: 0.08em;
+        }
+
         .card h2 {
             margin: 0 0 14px;
             font-size: 36px;
@@ -214,26 +230,18 @@
             </ul>
         </header>
 
-        <div class="cards">
-            <section class="card" aria-labelledby="profile-heading">
-                <h2 id="profile-heading">Profile</h2>
-                <p><span class="label">出歴</span><br>
-                電気通信大学大学院<br>
-                情報学専攻 卒</p>
-            </section>
-
-            <!-- カード全体がPortfolioページへのリンク -->
+        <!-- リンク先の枠。中のカード全体がリンク -->
+        <div class="link-frame">
+            <div class="link-frame-label">リンク先</div>
             <a class="card card-link" href="Portfolio.html" aria-labelledby="portfolio-heading">
                 <h2 id="portfolio-heading">Portfolio</h2>
                 <p>作ったもの一覧へ</p>
             </a>
+            <a class="card card-link" href="Zukan.html" aria-labelledby="zukan-heading">
+                <h2 id="zukan-heading">ミノガメ図鑑</h2>
+                <p>歴代ミノガメ、全37種の姿を図鑑にまとめました。</p>
+            </a>
         </div>
-
-        <!-- ミノガメ図鑑への案内枠。ここ全体が図鑑ページへのリンク -->
-        <a class="card card-link" href="Zukan.html" aria-labelledby="zukan-heading">
-            <h2 id="zukan-heading">ミノガメ図鑑</h2>
-            <p>歴代ミノガメ、全37種の姿を図鑑にまとめました。</p>
-        </a>
 
         <section class="card latest-post" aria-labelledby="latest-posts-heading">
             <h2 id="latest-posts-heading">Latest posts</h2>
