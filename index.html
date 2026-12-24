@@ -129,20 +129,20 @@
             text-decoration: none;
             /* ボタンらしく見せる奥行き：下に厚みのある影と、上の明るい縁 */
             border: 2px solid rgba(23, 50, 74, 0.35);
-            box-shadow: 0 6px 0 rgba(23, 50, 74, 0.45), 0 14px 24px rgba(0, 0, 0, 0.22), inset 0 2px 0 rgba(255, 255, 255, 0.55);
+            box-shadow: 0 10px 0 rgba(23, 50, 74, 0.55), 0 22px 32px rgba(0, 0, 0, 0.28), inset 0 3px 0 rgba(255, 255, 255, 0.6), inset 0 -6px 0 rgba(23, 50, 74, 0.18);
             transition: transform 0.12s ease, box-shadow 0.12s ease;
         }
 
         .card-link:hover,
         .card-link:focus-visible {
             transform: translateY(-2px);
-            box-shadow: 0 8px 0 rgba(23, 50, 74, 0.45), 0 18px 28px rgba(0, 0, 0, 0.24), inset 0 2px 0 rgba(255, 255, 255, 0.55);
+            box-shadow: 0 13px 0 rgba(23, 50, 74, 0.55), 0 26px 36px rgba(0, 0, 0, 0.3), inset 0 3px 0 rgba(255, 255, 255, 0.6), inset 0 -6px 0 rgba(23, 50, 74, 0.18);
         }
 
         /* 押したときは沈む */
         .card-link:active {
-            transform: translateY(4px);
-            box-shadow: 0 2px 0 rgba(23, 50, 74, 0.45), 0 6px 12px rgba(0, 0, 0, 0.2), inset 0 2px 0 rgba(255, 255, 255, 0.4);
+            transform: translateY(7px);
+            box-shadow: 0 3px 0 rgba(23, 50, 74, 0.55), 0 8px 16px rgba(0, 0, 0, 0.22), inset 0 3px 0 rgba(255, 255, 255, 0.45), inset 0 -3px 0 rgba(23, 50, 74, 0.18);
         }
 
         .card-link:focus-visible {
@@ -150,14 +150,6 @@
             outline-offset: 3px;
         }
 
-        /* カード右下の矢印 */
-        .card-link .arrow {
-            position: absolute;
-            right: 22px;
-            bottom: 14px;
-            font-size: 28px;
-            font-weight: bold;
-        }
 
         .latest-post {
             text-align: center;
@@ -234,7 +226,6 @@
             <a class="card card-link" href="Portfolio.html" aria-labelledby="portfolio-heading">
                 <h2 id="portfolio-heading">Portfolio</h2>
                 <p>作ったもの一覧へ</p>
-                <span class="arrow" aria-hidden="true">→</span>
             </a>
         </div>
 
@@ -242,7 +233,6 @@
         <a class="card card-link" href="Zukan.html" aria-labelledby="zukan-heading">
             <h2 id="zukan-heading">ミノガメ図鑑</h2>
             <p>歴代ミノガメ、全37種の姿を図鑑にまとめました。</p>
-            <span class="arrow" aria-hidden="true">→</span>
         </a>
 
         <section class="card latest-post" aria-labelledby="latest-posts-heading">
