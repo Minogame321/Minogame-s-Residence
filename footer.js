@@ -17,6 +17,7 @@
         { label: "Home", href: "./" },
         { label: "Portfolio", href: "Portfolio.html" },
         { label: "ミノガメ図鑑", href: "Zukan.html" },
+        { label: "開発記", href: "Kaihatsuki.html" },
         { label: "𝕏 @openminogame", href: "https://x.com/openminogame" }
     ];
 

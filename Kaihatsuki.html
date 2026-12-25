@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>開発記 | ミノガメの住処</title>
+<link rel="icon" href="favicon.png">
+<style>
+    /* 開発記ページ。本文は暗号化されていて、暗証番号を入れると復号される */
+    body { margin:0; background-color:#3380c8; font-family:sans-serif; color:#17324a; }
+    main { max-width:860px; margin:0 auto; padding:0 16px 20px; }
+    .card { background-color:#f4f8d8; border-radius:16px; padding:24px; margin-top:16px; }
+    .gate { text-align:center; }
+    .gate input { font-size:20px; text-align:center; padding:10px; border:2px solid #b8d66a; border-radius:10px; width:min(260px,80%); letter-spacing:4px; }
+    .gate button { margin-top:16px; background-color:#7fb069; color:#fff; font-weight:bold; font-size:16px; border:none; padding:12px 36px; border-radius:999px; box-shadow:0 4px 0 #5a8a4a; cursor:pointer; }
+    .gate button:active { transform:translateY(3px); box-shadow:0 1px 0 #5a8a4a; }
+    .error { color:#c0392b; min-height:1.4em; }
+    #content img { max-width:100%; height:auto; }
+</style>
+</head>
+<body>
+<script src="header.js"></script>
+<main>
+    <section class="card gate" id="gate">
+        <div style="font-size:36px">🔒</div>
+        <h1>開発記</h1>
+        <p>Unreal Engine 5で極めるゲーム開発 の過程</p>
+        <!-- 暗証番号入力欄 -->
+        <input type="password" id="pin" inputmode="numeric" autocomplete="off" placeholder="暗証番号">
+        <br>
+        <button id="open" type="button">開ける</button>
+        <p class="error" id="error"></p>
+    </section>
+    <!-- 復号された本文がここに入る -->
+    <section class="card" id="content" hidden></section>
+</main>
+<script>
+    // 本文はAES-GCMで暗号化済み。暗証番号から鍵を作って復号する。
+    // 本文を更新するときは、ミノカに頼んで再暗号化してもらうこと。
+    var SALT = "kU41Bvnhqt+p6bzQUnc42Q==";
+    var IV = "Lkcuv2854uFzqn1c";
+    var DATA = "5hcFDUV0NDvLAQx0bzXPkyw0dePRh9mGoc97ZnnGCBNzbTnxp2Q2AUXhktvT0P1C+KkCu4tLAOYi2WzvgXkQ9yjp7B+oouiZXi7FUaD0qbbHi4u7jitRpO8hcsd0zfDwDOzNBkk39gFMy6FBR+hbYnLYYH0tKp/J7nMRE4mexlvJgt05RW0ZtC9hD7gcxsM+bOu4+eK6p1ILCqGx6IWV7suEgVaM339Brf3lid0sAm22h22XnfvcAwk+AidLnJnV9sWwhLU45MPrIv/d2ZMogE+wUw9KhOBfhB/OJkN6q3BhYkcFF7HIDieTosNIQgnHXwz5qZem4H6fcbcOmfo1+yapaUZsG2aNma8rFNasXutlm6amryk9oqdATMgI/NjVWgbgIrq/m3C/367qR11YijikpmJgi6XxJ+vAj7LObukQpcuLsi5jKdKuyLPPoYygp5T6l0Y6yiu4LHIflf/ZUcF3VOxsrfgb+6JEp7/ypEpCEYPx+HP+mS5M13nMwUUqBfbD8MQ=";
+    function b64ToBytes(s){ return Uint8Array.from(atob(s), function(c){ return c.charCodeAt(0); }); }
+    async function unlock(){
+        var pin = document.getElementById("pin").value;
+        var err = document.getElementById("error");
+        err.textContent = "";
+        try {
+            var baseKey = await crypto.subtle.importKey("raw", new TextEncoder().encode(pin), "PBKDF2", false, ["deriveKey"]);
+            var key = await crypto.subtle.deriveKey(
+                { name:"PBKDF2", salt:b64ToBytes(SALT), iterations:200000, hash:"SHA-256" },
+                baseKey, { name:"AES-GCM", length:256 }, false, ["decrypt"]);
+            var plain = await crypto.subtle.decrypt({ name:"AES-GCM", iv:b64ToBytes(IV) }, key, b64ToBytes(DATA));
+            document.getElementById("content").innerHTML = new TextDecoder().decode(plain);
+            document.getElementById("content").hidden = false;
+            document.getElementById("gate").hidden = true;
+        } catch(e) {
+            err.textContent = "暗証番号が違うみたい";
+        }
+    }
+    document.getElementById("open").addEventListener("click", unlock);
+    document.getElementById("pin").addEventListener("keydown", function(e){ if(e.key==="Enter") unlock(); });
+</script>
+<script src="footer.js"></script>
+</body>
+</html>
