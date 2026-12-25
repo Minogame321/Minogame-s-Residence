@@ -37,9 +37,9 @@
 <script>
     // 本文はAES-GCMで暗号化済み。暗証番号から鍵を作って復号する。
     // 本文を更新するときは、ミノカに頼んで再暗号化してもらうこと。
-    var SALT = "kU41Bvnhqt+p6bzQUnc42Q==";
-    var IV = "Lkcuv2854uFzqn1c";
-    var DATA = "5hcFDUV0NDvLAQx0bzXPkyw0dePRh9mGoc97ZnnGCBNzbTnxp2Q2AUXhktvT0P1C+KkCu4tLAOYi2WzvgXkQ9yjp7B+oouiZXi7FUaD0qbbHi4u7jitRpO8hcsd0zfDwDOzNBkk39gFMy6FBR+hbYnLYYH0tKp/J7nMRE4mexlvJgt05RW0ZtC9hD7gcxsM+bOu4+eK6p1ILCqGx6IWV7suEgVaM339Brf3lid0sAm22h22XnfvcAwk+AidLnJnV9sWwhLU45MPrIv/d2ZMogE+wUw9KhOBfhB/OJkN6q3BhYkcFF7HIDieTosNIQgnHXwz5qZem4H6fcbcOmfo1+yapaUZsG2aNma8rFNasXutlm6amryk9oqdATMgI/NjVWgbgIrq/m3C/367qR11YijikpmJgi6XxJ+vAj7LObukQpcuLsi5jKdKuyLPPoYygp5T6l0Y6yiu4LHIflf/ZUcF3VOxsrfgb+6JEp7/ypEpCEYPx+HP+mS5M13nMwUUqBfbD8MQ=";
+    var SALT = "wYEh1iEi8OxNAK5zL2zKOQ==";
+    var IV = "dhjqUHVgqe7vZWlA";
+    var DATA = "5DfzdTAaCCgUlCb5u/g8KQICNcDYpR/Uu49y/rdMdlNwUecWfyRbHwaEog4IBmKhpqubcguPm3azE70W/cdSiQSNQGX79Ho89IVqV/ffbgB4HZ9OpNf4CmWKrg1LG8ViKVrid6hcPyyinQPaOKYFcjXSgQYv1Mu49J5oH1zrPJnlgnLYPIzMO9dMCMD+eKwnRnBRp1pVL75lx2c8S93WO25qZhEK0lF6Ettjrvzj+/QVb8tTeJpJyXfdcFbaXCh0XfXEtAj48DhmUJlKRcSIpp2f6tCy95hJf7frlmbnO1jdtgnYj1Nxu3g0VBUqrVSOURnq3yz0d848oxszYa4ZL+AiCYQ66JYhFqnBAJXbz23nx3jXwjyEORgV4wfmGrJkTQ285ggw8oQ76iAwNb3c9PXMSCakltkerFPMfEer08TOc/TpcruLZo3Gg/e9yM2H8N7Nqg9OkjY5CNUvWhSDD1/V0nxvPu/LDqLtgceDmqG4Rih09mMHzzkMe46Kf262a0Z2h14=";
     function b64ToBytes(s){ return Uint8Array.from(atob(s), function(c){ return c.charCodeAt(0); }); }
     async function unlock(){
         var pin = document.getElementById("pin").value;
