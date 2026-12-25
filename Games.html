@@ -6,15 +6,17 @@
 <title>やったゲーム一覧 | ミノガメの住処</title>
 <link rel="icon" href="favicon.png">
 <style>
-    /* やったゲーム一覧。新しいものが上、古いものが下。
-       追加するときは、下の details.game をコピーして一番上に置く */
+    /* やったゲーム一覧。カテゴリごとにまとめ、新しいカテゴリが上。
+       カテゴリ内は古い順。追加するときは details.category / details.game をコピーする。
+       感想がなければ impression には公式サイトリンクだけを入れる */
     body { margin:0; background-color:#3380c8; font-family:sans-serif; color:#17324a; }
     main { max-width:860px; margin:0 auto; padding:0 16px 20px; }
     .card { background-color:#b9e48c; border-radius:16px; padding:24px; margin-top:16px; }
-    details.game { background-color:#ffe066; border:2px solid rgba(23,50,74,.35); border-radius:14px; padding:16px; margin-top:14px; box-shadow:0 8px 0 rgba(23,50,74,.5); }
-    details.game summary { cursor:pointer; font-size:20px; font-weight:bold; }
-    details.game .date { font-size:13px; color:#555; font-weight:normal; margin-left:8px; }
-    details.game .impression { background-color:#fff; border-radius:10px; padding:14px; margin-top:12px; line-height:1.8; }
+    details.category { background-color:#ffe066; border:2px solid rgba(23,50,74,.35); border-radius:14px; padding:16px; margin-top:14px; box-shadow:0 8px 0 rgba(23,50,74,.5); }
+    details.category > summary { cursor:pointer; font-size:22px; font-weight:bold; }
+    details.game { background-color:#fff; border:2px solid rgba(23,50,74,.25); border-radius:10px; padding:12px; margin-top:10px; }
+    details.game summary { cursor:pointer; font-size:18px; font-weight:bold; }
+    details.game .impression { margin-top:10px; line-height:1.8; }
 </style>
 </head>
 <body>
@@ -22,11 +24,30 @@
 <main>
     <section class="card">
         <h1>やったゲーム一覧</h1>
-        <p>タイトルを押すと感想が開きます。</p>
-        <!-- ここから下に、新しいものを上にして追加していく -->
-        <details class="game">
-            <summary>スーパーマリオカート<span class="date">2026-12-26 追加</span></summary>
-            <div class="impression">感想は後で書く。</div>
+        <p>カテゴリを押すとタイトルが開き、タイトルを押すと感想と公式サイトリンクが出ます。</p>
+        <!-- ここから下に、新しいカテゴリを上にして追加していく -->
+        <details class="category" open>
+            <summary>マリオカートシリーズ</summary>
+            <details class="game">
+                <summary>スーパーマリオカート</summary>
+                <div class="impression"><a href="https://www.nintendo.co.jp/n02/shvc/mk/index.html" target="_blank" rel="noopener">公式サイト</a></div>
+            </details>
+            <details class="game">
+                <summary>マリオカート ダブルダッシュ!!</summary>
+                <div class="impression"><a href="https://www.nintendo.co.jp/ngc/gm4j/" target="_blank" rel="noopener">公式サイト</a></div>
+            </details>
+            <details class="game">
+                <summary>マリオカートDS</summary>
+                <div class="impression"><a href="https://www.nintendo.co.jp/ds/amcj/index.html" target="_blank" rel="noopener">公式サイト</a></div>
+            </details>
+            <details class="game">
+                <summary>マリオカート8</summary>
+                <div class="impression"><a href="https://www.nintendo.com/jp/switch/aabpa/index.html" target="_blank" rel="noopener">公式サイト（Switch版）</a></div>
+            </details>
+            <details class="game">
+                <summary>マリオカート ワールド</summary>
+                <div class="impression"><a href="https://www.nintendo.com/jp/games/switch2/aaaaa/index.html" target="_blank" rel="noopener">公式サイト</a></div>
+            </details>
         </details>
     </section>
 </main>
