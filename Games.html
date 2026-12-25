@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>やったゲーム一覧 | ミノガメの住処</title>
+<link rel="icon" href="favicon.png">
+<style>
+    /* やったゲーム一覧。新しいものが上、古いものが下。
+       追加するときは、下の details.game をコピーして一番上に置く */
+    body { margin:0; background-color:#3380c8; font-family:sans-serif; color:#17324a; }
+    main { max-width:860px; margin:0 auto; padding:0 16px 20px; }
+    .card { background-color:#b9e48c; border-radius:16px; padding:24px; margin-top:16px; }
+    details.game { background-color:#ffe066; border:2px solid rgba(23,50,74,.35); border-radius:14px; padding:16px; margin-top:14px; box-shadow:0 8px 0 rgba(23,50,74,.5); }
+    details.game summary { cursor:pointer; font-size:20px; font-weight:bold; }
+    details.game .date { font-size:13px; color:#555; font-weight:normal; margin-left:8px; }
+    details.game .impression { background-color:#fff; border-radius:10px; padding:14px; margin-top:12px; line-height:1.8; }
+</style>
+</head>
+<body>
+<script src="header.js"></script>
+<main>
+    <section class="card">
+        <h1>やったゲーム一覧</h1>
+        <p>タイトルを押すと感想が開きます。</p>
+        <!-- ここから下に、新しいものを上にして追加していく -->
+        <details class="game">
+            <summary>スーパーマリオカート<span class="date">2026-12-26 追加</span></summary>
+            <div class="impression">感想は後で書く。</div>
+        </details>
+    </section>
+</main>
+<script src="footer.js"></script>
+</body>
+</html>
