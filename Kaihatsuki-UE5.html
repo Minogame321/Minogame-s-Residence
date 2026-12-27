@@ -136,13 +136,16 @@
                 }
             } catch(e) {}
             // 追加用ツール: URLの #add= の後に追加したいHTML（URLエンコード済み）を付けると、
+            // （#replace= なら今の追加分を捨てて置き換える）
             // 開けた後に「今の追加分＋新しい分」を暗号化し直して、結果を画面に出す。
             // ミノカがその結果を EXTRA_SALT / EXTRA_IV / EXTRA_DATA に貼って更新する。
             // （暗証番号を知っている人しか開けないので、暗号化できること自体は危険ではない）
-            if (location.hash.indexOf("#add=") === 0) {
-                var newEntry = decodeURIComponent(location.hash.slice(5));
+            if (location.hash.indexOf("#add=") === 0 || location.hash.indexOf("#replace=") === 0) {
+                var replacing = location.hash.indexOf("#replace=") === 0;
+                var newEntry = decodeURIComponent(location.hash.slice(replacing ? 9 : 5));
                 var oldExtra = "";
                 try {
+                    if (replacing) throw new Error("replace");
                     var oldKey = await crypto.subtle.deriveKey(
                         { name:"PBKDF2", salt:b64ToBytes(EXTRA_SALT), iterations:200000, hash:"SHA-256" },
                         baseKey, { name:"AES-GCM", length:256 }, false, ["decrypt"]);
