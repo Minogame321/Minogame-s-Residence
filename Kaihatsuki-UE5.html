@@ -152,19 +152,54 @@
                     var oldPlain = await crypto.subtle.decrypt({ name:"AES-GCM", iv:b64ToBytes(EXTRA_IV) }, oldKey, b64ToBytes(EXTRA_DATA));
                     oldExtra = new TextDecoder().decode(oldPlain);
                 } catch(e) {}
-                var salt2 = crypto.getRandomValues(new Uint8Array(16));
-                var iv2 = crypto.getRandomValues(new Uint8Array(12));
-                var key2 = await crypto.subtle.deriveKey(
-                    { name:"PBKDF2", salt:salt2, iterations:200000, hash:"SHA-256" },
-                    baseKey, { name:"AES-GCM", length:256 }, false, ["encrypt"]);
-                var ct2 = await crypto.subtle.encrypt({ name:"AES-GCM", iv:iv2 }, key2,
-                    new TextEncoder().encode(oldExtra + newEntry));
-                var toB64 = function(b){ var u = new Uint8Array(b), t = ""; for (var i = 0; i < u.length; i++) t += String.fromCharCode(u[i]); return btoa(t); };
-                var out = document.createElement("textarea");
-                out.id = "add-output";
-                out.style.cssText = "width:100%;height:120px";
-                out.value = JSON.stringify({ salt: toB64(salt2), iv: toB64(iv2), data: toB64(ct2) });
-                document.getElementById("content").appendChild(out);
+                var finishAdd = async function(entry) {
+                    var salt2 = crypto.getRandomValues(new Uint8Array(16));
+                    var iv2 = crypto.getRandomValues(new Uint8Array(12));
+                    var key2 = await crypto.subtle.deriveKey(
+                        { name:"PBKDF2", salt:salt2, iterations:200000, hash:"SHA-256" },
+                        baseKey, { name:"AES-GCM", length:256 }, false, ["encrypt"]);
+                    var ct2 = await crypto.subtle.encrypt({ name:"AES-GCM", iv:iv2 }, key2,
+                        new TextEncoder().encode(oldExtra + entry));
+                    var toB64 = function(b){ var u = new Uint8Array(b), t = ""; for (var i = 0; i < u.length; i += 32768) t += String.fromCharCode.apply(null, u.subarray(i, i + 32768)); return btoa(t); };
+                    var out = document.createElement("textarea");
+                    out.id = "add-output";
+                    out.style.cssText = "width:100%;height:120px";
+                    out.value = JSON.stringify({ salt: toB64(salt2), iv: toB64(iv2), data: toB64(ct2) });
+                    document.getElementById("content").appendChild(out);
+                    // 結果が大きい時用に、ファイルとしても保存できるようにする
+                    var dl = document.createElement("a");
+                    dl.id = "add-download";
+                    dl.textContent = "add-output.json をダウンロード";
+                    dl.href = URL.createObjectURL(new Blob([out.value], { type: "application/json" }));
+                    dl.download = "add-output.json";
+                    document.getElementById("content").appendChild(dl);
+                };
+                // {{FILE1}} {{FILE2}} がある場合は、ファイルを選んでもらって
+                // data URI にして埋め込む（動画入りの追加用）
+                if (newEntry.indexOf("{{FILE") !== -1) {
+                    var names = ["FILE1", "FILE2"].filter(function(n){ return newEntry.indexOf("{{" + n + "}}") !== -1; });
+                    var picked = {};
+                    names.forEach(function(n) {
+                        var input = document.createElement("input");
+                        input.type = "file";
+                        input.id = "add-" + n.toLowerCase();
+                        input.addEventListener("change", function() {
+                            var reader = new FileReader();
+                            reader.onload = function() {
+                                picked[n] = reader.result;
+                                if (Object.keys(picked).length === names.length) {
+                                    var entry = newEntry;
+                                    names.forEach(function(m){ entry = entry.split("{{" + m + "}}").join(picked[m]); });
+                                    finishAdd(entry);
+                                }
+                            };
+                            reader.readAsDataURL(input.files[0]);
+                        });
+                        document.getElementById("content").appendChild(input);
+                    });
+                } else {
+                    await finishAdd(newEntry);
+                }
             }
         } catch(e) {
             err.textContent = "暗証番号が違うみたい";
