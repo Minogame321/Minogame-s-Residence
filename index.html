@@ -222,6 +222,9 @@
             /* いいね数バッジ（黄色ピル）。同期時は数も一緒に更新する */
             .popular-item { position:relative; max-width:550px; margin:18px auto 0; }
             .like-badge { position:absolute; top:-10px; left:8px; z-index:1; background-color:#ffe066; color:#17324a; font-weight:bold; font-size:14px; padding:4px 14px; border-radius:999px; border:2px solid rgba(23,50,74,.35); box-shadow:0 3px 0 rgba(23,50,74,.4); }
+            /* 伸びたツイートの折りたたみボタン（上位3件だけ見せて残りを開く） */
+            .popular-more { display:block; margin:22px auto 4px; background-color:#ffe066; color:#17324a; font-weight:bold; font-size:16px; padding:10px 26px; border-radius:999px; border:2px solid rgba(23,50,74,.35); box-shadow:0 4px 0 rgba(23,50,74,.4); cursor:pointer; }
+            .popular-more:active { transform:translateY(3px); box-shadow:0 1px 0 rgba(23,50,74,.4); }
         </style>
 </head>
 
@@ -308,6 +311,31 @@
         </section>
 
     </main>
+
+    <!-- 伸びたツイートは上位3件だけ表示し、残りはボタンで開く（件数が変わっても自動で数える） -->
+    <script>
+        (function () {
+            var items = document.querySelectorAll('.popular-posts .popular-item');
+            if (items.length <= 3) return;
+            var rest = Array.prototype.slice.call(items, 3);
+            rest.forEach(function (item) { item.hidden = true; });
+            var button = document.createElement('button');
+            button.className = 'popular-more';
+            button.type = 'button';
+            button.textContent = '残り' + rest.length + '件を見る ▼';
+            var open = false;
+            button.addEventListener('click', function () {
+                open = !open;
+                rest.forEach(function (item) { item.hidden = !open; });
+                button.textContent = open ? '閉じる ▲' : '残り' + rest.length + '件を見る ▼';
+                // 隠れている間に読み込まれた埋め込みの高さを直す
+                if (open && window.twttr && window.twttr.widgets) {
+                    window.twttr.widgets.load(document.querySelector('.popular-posts'));
+                }
+            });
+            items[2].after(button);
+        })();
+    </script>
 
     <!-- 全ページ共通フッター。リンクの追加・変更は footer.js で行う -->
     <script src="footer.js"></script>
