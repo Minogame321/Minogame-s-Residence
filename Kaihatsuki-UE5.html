@@ -201,6 +201,32 @@
                     await finishAdd(newEntry);
                 }
             }
+            // PDF差し替え用ツール: URLに #pdf= を付けると、開けた後にファイル選択欄が出て、
+            // 選んだPDFを暗号化した結果をファイルで出せる。ミノカが PDF_SALT / PDF_IV / PDF_DATA に貼って更新する。
+            if (location.hash.indexOf("#pdf=") === 0) {
+                var pdfInput = document.createElement("input");
+                pdfInput.type = "file";
+                pdfInput.id = "pdf-file";
+                pdfInput.accept = "application/pdf";
+                pdfInput.addEventListener("change", async function() {
+                    var buf = await pdfInput.files[0].arrayBuffer();
+                    var salt3 = crypto.getRandomValues(new Uint8Array(16));
+                    var iv3 = crypto.getRandomValues(new Uint8Array(12));
+                    var key3 = await crypto.subtle.deriveKey(
+                        { name:"PBKDF2", salt:salt3, iterations:200000, hash:"SHA-256" },
+                        baseKey, { name:"AES-GCM", length:256 }, false, ["encrypt"]);
+                    var ct3 = await crypto.subtle.encrypt({ name:"AES-GCM", iv:iv3 }, key3, buf);
+                    var toB64b = function(b){ var u = new Uint8Array(b), t = ""; for (var i = 0; i < u.length; i += 32768) t += String.fromCharCode.apply(null, u.subarray(i, i + 32768)); return btoa(t); };
+                    var json = JSON.stringify({ salt: toB64b(salt3), iv: toB64b(iv3), data: toB64b(ct3) });
+                    var dl2 = document.createElement("a");
+                    dl2.id = "pdf-download";
+                    dl2.textContent = "pdf-output.json をダウンロード";
+                    dl2.href = URL.createObjectURL(new Blob([json], { type: "application/json" }));
+                    dl2.download = "pdf-output.json";
+                    document.getElementById("content").appendChild(dl2);
+                });
+                document.getElementById("content").appendChild(pdfInput);
+            }
         } catch(e) {
             err.textContent = "暗証番号が違うみたい";
         }
