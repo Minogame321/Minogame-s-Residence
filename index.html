@@ -328,6 +328,12 @@
                 open = !open;
                 rest.forEach(function (item) { item.hidden = !open; });
                 button.textContent = open ? '閉じる ▲' : '残り' + rest.length + '件を見る ▼';
+                // 開いている間は「閉じる」を一番下に、閉じたら3件目の下に戻す
+                if (open) {
+                    document.querySelector('.popular-posts').appendChild(button);
+                } else {
+                    items[2].after(button);
+                }
                 // 隠れている間に読み込まれた埋め込みの高さを直す
                 if (open && window.twttr && window.twttr.widgets) {
                     window.twttr.widgets.load(document.querySelector('.popular-posts'));
