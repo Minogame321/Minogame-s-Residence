@@ -76,7 +76,14 @@
                 player.allowFullscreen = true;
                 button.replaceWith(player);
             });
-            frame.replaceWith(button);
+            // 動画だけを包む入れ物（余白付きの枠など）がある場合は、
+            // 入れ物ごと替えて、文と動画の間が空きすぎないようにする
+            var parent = frame.parentElement;
+            if (parent && parent.id !== 'content' && parent.children.length === 1 && parent.textContent.trim() === '') {
+                parent.replaceWith(button);
+            } else {
+                frame.replaceWith(button);
+            }
         });
     }
     async function unlock(){
