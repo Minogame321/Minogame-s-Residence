@@ -26,6 +26,7 @@
     <div data-hero data-title="やったゲーム一覧" data-summary="カテゴリを押すとタイトルが開き、タイトルを押すと感想と公式サイトリンクが出ます。赤字は積みゲー。"></div>
     <script src="hero.js"></script>
     <section class="card">
+        <button id="backlog-toggle" type="button" style="background-color:#ffe066; border:2px solid rgba(23,50,74,.35); border-radius:10px; padding:10px 18px; font-size:16px; font-weight:bold; cursor:pointer; box-shadow:0 4px 0 rgba(23,50,74,.5);">積みゲーだけ見る</button>
         <!-- ここから下に、新しいカテゴリを上にして追加していく -->
         <details class="category">
             <summary>モンスターハンターシリーズ</summary>
@@ -53,7 +54,7 @@
                 <summary>モンスターハンターダブルクロス</summary>
                 <div class="impression"><a href="http://www.capcom.co.jp/monsterhunter/XX/" target="_blank" rel="noopener">公式サイト</a></div>
             </details>
-            <details class="game">
+            <details class="game backlog">
                 <summary style="color:#d33;">モンスターハンター4G</summary>
                 <div class="impression"><a href="http://www.capcom.co.jp/monsterhunter/4G/" target="_blank" rel="noopener">公式サイト</a></div>
             </details>
@@ -267,11 +268,11 @@
                 <summary>ドラベース2 熱闘ウルトラスタジアム</summary>
                 <div class="impression"><a href="https://www.nintendo.co.jp/ds/software/c2dj/index.html" target="_blank" rel="noopener">公式サイト</a></div>
             </details>
-            <details class="game">
+            <details class="game backlog">
                 <summary style="color:#d33;">ドラゴンクエストモンスターズ ジョーカー2</summary>
                 <div class="impression"><a href="http://www.dqm-j2.com/" target="_blank" rel="noopener">公式サイト</a></div>
             </details>
-            <details class="game">
+            <details class="game backlog">
                 <summary style="color:#d33;">スーパーロボット大戦K</summary>
                 <div class="impression">負けすぎて挫折<br><a href="https://www.suparobo.jp/srw_lineup" target="_blank" rel="noopener">公式サイト</a></div>
             </details>
@@ -301,6 +302,27 @@
         </details>
     </section>
 </main>
+    <!-- 積みゲーだけ見るボタンの処理。積みゲーは details.game.backlog が付いたものだけ -->
+    <script>
+    (function () {
+        var btn = document.getElementById('backlog-toggle');
+        var on = false;
+        btn.addEventListener('click', function () {
+            on = !on;
+            btn.textContent = on ? '全部見る' : '積みゲーだけ見る';
+            document.querySelectorAll('details.category').forEach(function (cat) {
+                var visible = 0;
+                cat.querySelectorAll('details.game').forEach(function (g) {
+                    var show = !on || g.classList.contains('backlog');
+                    g.style.display = show ? '' : 'none';
+                    if (show) visible++;
+                });
+                cat.style.display = (on && visible === 0) ? 'none' : '';
+                if (on && visible > 0) cat.open = true;
+            });
+        });
+    })();
+    </script>
 <script src="footer.js"></script>
 </body>
 </html>
