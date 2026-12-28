@@ -197,6 +197,58 @@
             margin-left: auto;
         }
 
+        /* X投稿をダウンロード済み動画で直接表示する枠（埋め込み読み込み待ちをなくす） */
+        .x-local-post {
+            max-width: 560px;
+            margin: 18px auto;
+            padding: 16px;
+            background-color: #ffffff;
+            border-radius: 12px;
+            text-align: left;
+        }
+
+        .x-local-post p { margin: 0 0 12px; white-space: pre-wrap; }
+
+        .x-local-post .x-original {
+            display: inline-block;
+            margin-top: 10px;
+            font-size: 13px;
+            color: #555;
+        }
+
+        /* 動画はサムネイル＋黄色い再生ボタンで統一（YouTubeと同じ形）。押したら再生 */
+        .video-lite { position: relative; }
+        .video-lite video {
+            display: block;
+            width: 100%;
+            border-radius: 10px;
+            background-color: #17324a;
+        }
+        .video-lite .play-button {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            display: grid;
+            place-items: center;
+            width: 72px;
+            height: 72px;
+            border: 2px solid rgba(23, 50, 74, 0.45);
+            border-radius: 50%;
+            background-color: #ffe066;
+            color: #17324a;
+            font-size: 30px;
+            line-height: 1;
+            transform: translate(-50%, -50%);
+            box-shadow: 0 4px 0 rgba(23, 50, 74, 0.45);
+            cursor: pointer;
+        }
+        .video-lite .play-button:hover,
+        .video-lite .play-button:focus-visible { background-color: #ffd43b; }
+        .video-lite .play-button:active {
+            transform: translate(-50%, calc(-50% + 3px));
+            box-shadow: 0 1px 0 rgba(23, 50, 74, 0.45);
+        }
+
         @media (max-width: 768px) {
             .hero,
             .project {
@@ -352,10 +404,34 @@
             <h2 id="rescue-from-zombie-heading">Rescue From Zombie(仮)</h2>
 
             <div class="tweet-container">
-                <blockquote class="twitter-tweet" data-media-max-width="560"><p lang="ja" dir="ltr">モーション追加（やられとか）<br>やられ時にストップするように <a href="https://t.co/9isXJoQPxW">pic.twitter.com/9isXJoQPxW</a></p>&mdash; ミノガメ (@openminogame) <a href="https://twitter.com/openminogame/status/2006737637193994291?ref_src=twsrc%5Etfw">January 1, 2026</a></blockquote>
-                <blockquote class="twitter-tweet" data-media-max-width="560"><p lang="ja" dir="ltr">市民追っかけて、目の前で止まって攻撃</p>&mdash; ミノガメ (@openminogame) <a href="https://twitter.com/openminogame/status/2016252365511524562?ref_src=twsrc%5Etfw">January 28, 2026</a></blockquote>
-                <blockquote class="twitter-tweet" data-media-max-width="560"><p lang="ja" dir="ltr">市民がゴール地点にたどり着くとポイント加算</p>&mdash; ミノガメ (@openminogame) <a href="https://twitter.com/openminogame/status/2016950560940028317?ref_src=twsrc%5Etfw">January 30, 2026</a></blockquote>
-                <script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
+                <!-- X投稿の動画は portfolio-media/ に置いて直接表示する -->
+                <div class="x-local-post">
+                    <p>モーション追加（やられとか）
+やられ時にストップするように</p>
+                    <div class="video-lite">
+                        <video preload="none" poster="portfolio-media/zombie-1.jpg" src="portfolio-media/zombie-1.mp4"></video>
+                        <button class="play-button" type="button" aria-label="動画を再生">▶</button>
+                    </div>
+                    <a class="x-original" href="https://x.com/openminogame/status/2006737637193994291" target="_blank" rel="noopener">𝕏 元の投稿</a>
+                </div>
+                <!-- X投稿の動画は portfolio-media/ に置いて直接表示する -->
+                <div class="x-local-post">
+                    <p>市民追っかけて、目の前で止まって攻撃</p>
+                    <div class="video-lite">
+                        <video preload="none" poster="portfolio-media/zombie-2.jpg" src="portfolio-media/zombie-2.mp4"></video>
+                        <button class="play-button" type="button" aria-label="動画を再生">▶</button>
+                    </div>
+                    <a class="x-original" href="https://x.com/openminogame/status/2016252365511524562" target="_blank" rel="noopener">𝕏 元の投稿</a>
+                </div>
+                <!-- X投稿の動画は portfolio-media/ に置いて直接表示する -->
+                <div class="x-local-post">
+                    <p>市民がゴール地点にたどり着くとポイント加算</p>
+                    <div class="video-lite">
+                        <video preload="none" poster="portfolio-media/zombie-3.jpg" src="portfolio-media/zombie-3.mp4"></video>
+                        <button class="play-button" type="button" aria-label="動画を再生">▶</button>
+                    </div>
+                    <a class="x-original" href="https://x.com/openminogame/status/2016950560940028317" target="_blank" rel="noopener">𝕏 元の投稿</a>
+                </div>
             </div>
 
             <p>2025年年末あたりに急にモチベが上がって作成開始</p>
@@ -380,6 +456,17 @@
                 iframe.referrerPolicy = 'strict-origin-when-cross-origin';
                 iframe.allowFullscreen = true;
                 button.replaceWith(iframe);
+            });
+        });
+
+        // 動画の黄色い再生ボタンを押したら、その動画だけ再生する
+        document.querySelectorAll('.video-lite').forEach(function (wrap) {
+            var video = wrap.querySelector('video');
+            var button = wrap.querySelector('.play-button');
+            button.addEventListener('click', function () {
+                button.remove();
+                video.controls = true;
+                video.play();
             });
         });
     </script>
