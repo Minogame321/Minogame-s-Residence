@@ -225,6 +225,10 @@
             /* 伸びたツイートの折りたたみボタン（上位3件だけ見せて残りを開く） */
             .popular-more { display:block; margin:22px auto 4px; background-color:#ffe066; color:#17324a; font-weight:bold; font-size:16px; padding:10px 26px; border-radius:999px; border:2px solid rgba(23,50,74,.35); box-shadow:0 4px 0 rgba(23,50,74,.4); cursor:pointer; }
             .popular-more:active { transform:translateY(3px); box-shadow:0 1px 0 rgba(23,50,74,.4); }
+
+            /* 開発記の最新更新チップ。NEWは更新日から7日間だけ表示する */
+            .kaihatsuki-update { margin:0 0 14px; font-weight:bold; color:#17324a; }
+            .new-badge { display:inline-block; background-color:#ffe066; color:#17324a; font-size:14px; padding:2px 12px; margin-right:8px; border-radius:999px; border:2px solid rgba(23,50,74,.35); box-shadow:0 3px 0 rgba(23,50,74,.4); vertical-align:2px; }
         </style>
 </head>
 
@@ -267,6 +271,8 @@
         <!-- 開発記セクション。中身は暗証番号で開く -->
         <section class="card" aria-labelledby="kaihatsuki-heading">
             <h2 id="kaihatsuki-heading">開発記</h2>
+            <!-- 最新更新チップ。開発記を追加したら文言と data-updated（更新日）を書き換える。NEWは更新日から7日間だけ出る -->
+            <p class="kaihatsuki-update"><span class="new-badge" data-updated="2026-12-28">NEW</span>最新更新：⑩ ドアの開け閉め</p>
             <a class="card card-link" href="Kaihatsuki-UE5.html">
                 <h2>🔒 Unreal Engine 5で極めるゲーム開発</h2>
                 <p>書籍を進める過程の記録（暗証番号が必要）</p>
@@ -340,6 +346,18 @@
                 }
             });
             items[2].after(button);
+        })();
+    </script>
+
+    <!-- NEWバッジは更新日から7日過ぎたら消す（最新更新の文言は残る） -->
+    <script>
+        (function () {
+            var badge = document.querySelector('.new-badge[data-updated]');
+            if (!badge) return;
+            var updated = new Date(badge.dataset.updated + 'T00:00:00');
+            if (Date.now() - updated.getTime() >= 7 * 24 * 60 * 60 * 1000) {
+                badge.remove();
+            }
         })();
     </script>
 
