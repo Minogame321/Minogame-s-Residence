@@ -154,6 +154,9 @@
     // 押すまで動画本体は読み込まない（ポスター画像だけ表示）。
     // ポスターがない動画は、ファイル名から対応する .jpg を探す。
     function makeVideoLite(){
+        // 本文に埋め込み済みの動画（①トンネル・⑤ナビメッシュ）のサムネイル画像
+        var embeddedPosters = ["kaihatsuki-media/tunnel.jpg", "kaihatsuki-media/navmesh-first.jpg"];
+        var embeddedIndex = 0;
         document.querySelectorAll("#content video").forEach(function(v){
             var src = v.getAttribute("src") || "";
             if (!v.poster && /\.mp4($|\?)/.test(src)) {
@@ -163,7 +166,9 @@
             // ページ内に埋め込み済みの動画は、少し進めたコマを撮って
             // サムネイル画像にする（そのままだと真っ黒になることがあるため）
             if (src.indexOf("data:") === 0) {
-                v.preload = "auto";
+                if (embeddedPosters[embeddedIndex]) v.poster = embeddedPosters[embeddedIndex];
+                embeddedIndex++;
+                v.preload = "none";
                 v.muted = true;
                 v.setAttribute("playsinline", "");
                 v.addEventListener("loadedmetadata", function(){
@@ -238,7 +243,13 @@
         try {
             var pdfjs = await import("https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.2.67/pdf.min.mjs");
             pdfjs.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.2.67/pdf.worker.min.mjs";
-            var pdf = await pdfjs.getDocument({ data: new Uint8Array(pdfBytes) }).promise;
+            var pdf = await pdfjs.getDocument({
+                data: new Uint8Array(pdfBytes),
+                // 日本語フォントが埋め込まれていないPDFでも文字化けしないように
+                cMapUrl: "https://unpkg.com/pdfjs-dist@4.2.67/cmaps/",
+                cMapPacked: true,
+                standardFontDataUrl: "https://unpkg.com/pdfjs-dist@4.2.67/standard_fonts/"
+            }).promise;
             status.textContent = "全" + pdf.numPages + "ページ（スクロールで続きが表示されます）";
             var nextPage = 1;
             var rendering = false;
