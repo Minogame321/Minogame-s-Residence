@@ -28,6 +28,12 @@
     .x-local-post p { margin:0 0 12px; white-space:pre-wrap; }
     .x-local-post video { display:block; width:100%; border-radius:10px; background-color:#17324a; }
     .x-local-post .x-original { display:inline-block; margin-top:10px; font-size:13px; color:#555; }
+    /* 動画はサムネイル＋黄色い再生ボタンで統一（YouTubeと同じ形）。押したら再生 */
+    .video-lite { position:relative; max-width:700px; margin:0 auto; }
+    .video-lite video { display:block; width:100%; border-radius:10px; background-color:#17324a; }
+    .video-lite .play-button { position:absolute; top:50%; left:50%; display:grid; place-items:center; width:72px; height:72px; border:2px solid rgba(23,50,74,0.45); border-radius:50%; background-color:#ffe066; color:#17324a; font-size:30px; line-height:1; transform:translate(-50%,-50%); box-shadow:0 4px 0 rgba(23,50,74,0.45); cursor:pointer; }
+    .video-lite .play-button:hover, .video-lite .play-button:focus-visible { background-color:#ffd43b; }
+    .video-lite .play-button:active { transform:translate(-50%,calc(-50% + 3px)); box-shadow:0 1px 0 rgba(23,50,74,0.45); }
 </style>
 </head>
 <body>
@@ -144,6 +150,34 @@
             bq.replaceWith(btn);
         });
     }
+    // 本文中の動画全部を、サムネイル＋黄色い再生ボタンに統一する。
+    // 押すまで動画本体は読み込まない（ポスター画像だけ表示）。
+    // ポスターがない動画は、ファイル名から対応する .jpg を探す。
+    function makeVideoLite(){
+        document.querySelectorAll("#content video").forEach(function(v){
+            if (!v.poster && v.getAttribute("src")) {
+                v.poster = v.getAttribute("src").replace(/\.mp4($|\?)/, ".jpg$1");
+            }
+            v.removeAttribute("controls");
+            // ページ内に埋め込み済みの動画は最初のコマをサムネイル代わりに出す
+            v.preload = (v.getAttribute("src") || "").indexOf("data:") === 0 ? "metadata" : "none";
+            var wrap = document.createElement("div");
+            wrap.className = "video-lite";
+            v.parentNode.insertBefore(wrap, v);
+            wrap.appendChild(v);
+            var btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "play-button";
+            btn.setAttribute("aria-label", "動画を再生");
+            btn.textContent = "▶";
+            btn.addEventListener("click", function(){
+                btn.remove();
+                v.controls = true;
+                v.play();
+            });
+            wrap.appendChild(btn);
+        });
+    }
     function makeYouTubeLite(){
         document.querySelectorAll('#content iframe').forEach(function(frame){
             var m = (frame.getAttribute('src') || '').match(/(?:youtube(?:-nocookie)?\.com\/(?:embed\/|watch\?v=)|youtu\.be\/)([A-Za-z0-9_-]+)/);
@@ -197,6 +231,7 @@
             } catch(e) {}
             makeYouTubeLite();
             makeTwitterLite();
+            makeVideoLite();
             document.getElementById("content").hidden = false;
             document.getElementById("gate").hidden = true;
             // PDFも同じ暗証番号で復号して表示する
