@@ -160,11 +160,23 @@
                 v.poster = src.replace(/\.mp4($|\?)/, ".jpg$1");
             }
             v.removeAttribute("controls");
-            // ページ内に埋め込み済みの動画は、少し進めたコマをサムネイル代わりに出す
+            // ページ内に埋め込み済みの動画は、少し進めたコマを撮って
+            // サムネイル画像にする（そのままだと真っ黒になることがあるため）
             if (src.indexOf("data:") === 0) {
                 v.preload = "auto";
+                v.muted = true;
+                v.setAttribute("playsinline", "");
                 v.addEventListener("loadedmetadata", function(){
-                    try { v.currentTime = Math.min(1, (v.duration || 2) / 2); } catch(e) {}
+                    try { v.currentTime = Math.min(2, (v.duration || 4) / 3); } catch(e) {}
+                }, { once: true });
+                v.addEventListener("seeked", function(){
+                    try {
+                        var c = document.createElement("canvas");
+                        c.width = v.videoWidth;
+                        c.height = v.videoHeight;
+                        c.getContext("2d").drawImage(v, 0, 0);
+                        v.poster = c.toDataURL("image/jpeg", 0.8);
+                    } catch(e) {}
                 }, { once: true });
             } else {
                 v.preload = "none";
