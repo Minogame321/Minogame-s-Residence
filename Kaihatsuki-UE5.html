@@ -230,6 +230,66 @@
             }
         });
     }
+    // PDFをページ内に描画する（スマホのブラウザはPDF埋め込みを表示できないため）。
+    // スクロールに合わせて少しずつ描くので、全ページ一気に重くならない。
+    async function renderPdf(pdfBytes){
+        var status = document.getElementById("pdf-status");
+        var container = document.getElementById("pdf-pages");
+        try {
+            var pdfjs = await import("https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.2.67/pdf.min.mjs");
+            pdfjs.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.2.67/pdf.worker.min.mjs";
+            var pdf = await pdfjs.getDocument({ data: new Uint8Array(pdfBytes) }).promise;
+            status.textContent = "全" + pdf.numPages + "ページ（スクロールで続きが表示されます）";
+            var nextPage = 1;
+            var rendering = false;
+            async function renderBatch(){
+                if (rendering || nextPage > pdf.numPages) return;
+                rendering = true;
+                var end = Math.min(nextPage + 2, pdf.numPages);
+                for (; nextPage <= end; nextPage++) {
+                    var page = await pdf.getPage(nextPage);
+                    var base = page.getViewport({ scale: 1 });
+                    var width = Math.min(container.clientWidth || 700, 700);
+                    var scale = (width / base.width) * Math.min(window.devicePixelRatio || 1, 2);
+                    var viewport = page.getViewport({ scale: scale });
+                    var canvas = document.createElement("canvas");
+                    canvas.width = viewport.width;
+                    canvas.height = viewport.height;
+                    canvas.style.cssText = "display:block;width:100%;height:auto;margin:0 auto 12px;background:#fff;border-radius:6px";
+                    container.appendChild(canvas);
+                    await page.render({ canvasContext: canvas.getContext("2d"), viewport: viewport }).promise;
+                }
+                rendering = false;
+                if (nextPage > pdf.numPages) status.textContent = "全" + pdf.numPages + "ページ";
+            }
+            var sentinel = document.createElement("div");
+            container.after(sentinel);
+            new IntersectionObserver(function(entries){
+                if (entries[0].isIntersecting) renderBatch();
+            }, { rootMargin: "800px" }).observe(sentinel);
+            renderBatch();
+        } catch(e) {
+            status.textContent = "PDFをページ内に表示できませんでした。上の「PDFを別タブで開く」から見てください。";
+        }
+    }
+    // 埋め込み動画を取り出す用ツール: URLに #extract-videos を付けると、
+    // 開けた後に本文中の埋め込み動画のダウンロードリンクが出る（サムネイル作成用）
+    function showExtractLinks(){
+        if (location.hash !== "#extract-videos") return;
+        var box = document.getElementById("content");
+        var n = 0;
+        document.querySelectorAll("#content video").forEach(function(v){
+            var src = v.getAttribute("src") || "";
+            if (src.indexOf("data:") !== 0) return;
+            n++;
+            var a = document.createElement("a");
+            a.href = src;
+            a.download = "embedded-video-" + n + ".mp4";
+            a.textContent = "埋め込み動画" + n + "をダウンロード";
+            a.style.cssText = "display:block;margin:12px 0;font-weight:bold";
+            box.appendChild(a);
+        });
+    }
     async function unlock(){
         var pin = document.getElementById("pin").value;
         var err = document.getElementById("error");
@@ -252,6 +312,7 @@
             makeYouTubeLite();
             makeTwitterLite();
             makeVideoLite();
+            showExtractLinks();
             document.getElementById("content").hidden = false;
             document.getElementById("gate").hidden = true;
             // PDFも同じ暗証番号で復号して表示する
@@ -262,8 +323,10 @@
             var pdfUrl = URL.createObjectURL(new Blob([pdfPlain], { type:"application/pdf" }));
             var box = document.getElementById("content");
             box.insertAdjacentHTML("beforeend",
-                '<h3>PDF</h3><p><a href="' + pdfUrl + '" download="Unreal_Engine_5.pdf">PDFをダウンロード</a></p>' +
-                '<iframe src="' + pdfUrl + '" style="width:100%;height:80vh;border:none;border-radius:8px" title="開発記PDF"></iframe>');
+                '<h3>PDF</h3><p><a href="' + pdfUrl + '" target="_blank" rel="noopener">PDFを別タブで開く</a>　' +
+                '<a href="' + pdfUrl + '" download="Unreal_Engine_5.pdf">PDFをダウンロード</a></p>' +
+                '<p id="pdf-status">PDFを読み込み中…</p><div id="pdf-pages"></div>');
+            renderPdf(pdfPlain);
             // 正しく開けたら、ブラウザに暗証番号の保存を提案する
             // （対応していないブラウザでは何もしない）
             try {
