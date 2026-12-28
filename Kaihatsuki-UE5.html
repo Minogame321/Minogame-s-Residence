@@ -155,12 +155,13 @@
     // ポスターがない動画は、ファイル名から対応する .jpg を探す。
     function makeVideoLite(){
         document.querySelectorAll("#content video").forEach(function(v){
-            if (!v.poster && v.getAttribute("src")) {
-                v.poster = v.getAttribute("src").replace(/\.mp4($|\?)/, ".jpg$1");
+            var src = v.getAttribute("src") || "";
+            if (!v.poster && /\.mp4($|\?)/.test(src)) {
+                v.poster = src.replace(/\.mp4($|\?)/, ".jpg$1");
             }
             v.removeAttribute("controls");
             // ページ内に埋め込み済みの動画は、少し進めたコマをサムネイル代わりに出す
-            if ((v.getAttribute("src") || "").indexOf("data:") === 0) {
+            if (src.indexOf("data:") === 0) {
                 v.preload = "auto";
                 v.addEventListener("loadedmetadata", function(){
                     try { v.currentTime = Math.min(1, (v.duration || 2) / 2); } catch(e) {}
