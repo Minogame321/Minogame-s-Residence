@@ -159,8 +159,15 @@
                 v.poster = v.getAttribute("src").replace(/\.mp4($|\?)/, ".jpg$1");
             }
             v.removeAttribute("controls");
-            // ページ内に埋め込み済みの動画は最初のコマをサムネイル代わりに出す
-            v.preload = (v.getAttribute("src") || "").indexOf("data:") === 0 ? "metadata" : "none";
+            // ページ内に埋め込み済みの動画は、少し進めたコマをサムネイル代わりに出す
+            if ((v.getAttribute("src") || "").indexOf("data:") === 0) {
+                v.preload = "auto";
+                v.addEventListener("loadedmetadata", function(){
+                    try { v.currentTime = Math.min(1, (v.duration || 2) / 2); } catch(e) {}
+                }, { once: true });
+            } else {
+                v.preload = "none";
+            }
             var wrap = document.createElement("div");
             wrap.className = "video-lite";
             v.parentNode.insertBefore(wrap, v);
