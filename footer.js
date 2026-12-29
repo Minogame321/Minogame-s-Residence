@@ -52,19 +52,20 @@
         "    text-decoration: underline;",
         "}",
         ".site-footer .back-to-top {",
-        "    color: white;",
-        "    background-color: transparent;",
-        "    border: 2px solid white;",
+        "    color: #17324a;",
+        "    background-color: #ffe066;",
+        "    border: 2px solid rgba(23,50,74,.35);",
         "    border-radius: 999px;",
-        "    padding: 8px 20px;",
-        "    font-size: 16px;",
+        "    padding: 12px 26px;",
+        "    font-size: 17px;",
         "    font-weight: bold;",
         "    cursor: pointer;",
+        "    box-shadow: 0 4px 0 rgba(0,0,0,.45);",
         "}",
         ".site-footer .back-to-top:hover,",
         ".site-footer .back-to-top:focus-visible {",
-        "    color: #17324a;",
-        "    background-color: white;",
+        "    background-color: #ffd43b;",
+        "    text-decoration: underline;",
         "}"
     ].join("\n");
     document.head.appendChild(style);
@@ -86,7 +87,7 @@
     var button = document.createElement("button");
     button.type = "button";
     button.className = "back-to-top";
-    button.textContent = "トップへ戻る ↑";
+    button.textContent = "↑ ページの先頭へ";
     button.addEventListener("click", function () {
         window.scrollTo({ top: 0, behavior: "smooth" });
     });
