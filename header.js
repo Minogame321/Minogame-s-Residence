@@ -83,7 +83,15 @@
             link.href === currentPage;
         if (isCurrent) {
             a.setAttribute("aria-current", "page");
-            a.textContent = link.label + " ●今ここ";
+            // 今いるページにはミノガメの顔アイコンを付ける。
+            var icon = document.createElement("img");
+            icon.src = "favicon.png";
+            icon.alt = "";
+            icon.style.width = "26px";
+            icon.style.height = "26px";
+            icon.style.marginRight = "6px";
+            icon.style.borderRadius = "50%";
+            a.prepend(icon);
         }
 
         nav.appendChild(a);
