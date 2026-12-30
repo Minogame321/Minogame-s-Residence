@@ -50,6 +50,8 @@
         "    text-decoration: underline;",
         "}",
         ".navbar a[aria-current=\"page\"] {",
+        "    /* 今いるページのリンクだけ黄色にして、迷子にならないようにする */",
+        "    color: #ffe066;",
         "    text-decoration: underline;",
         "    text-underline-offset: 6px;",
         "}",
@@ -81,6 +83,7 @@
             link.href === currentPage;
         if (isCurrent) {
             a.setAttribute("aria-current", "page");
+            a.textContent = link.label + " ●今ここ";
         }
 
         nav.appendChild(a);

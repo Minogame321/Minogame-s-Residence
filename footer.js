@@ -55,6 +55,11 @@
         "    background-color: #ffd43b;",
         "    text-decoration: underline;",
         "}",
+        "/* 今いるページのピルだけ白くして目立たせる */",
+        ".site-footer a[aria-current=\"page\"] {",
+        "    background-color: #ffffff;",
+        "    box-shadow: inset 0 0 0 2px #17324a;",
+        "}",
         ".site-footer .back-to-top {",
         "    color: #17324a;",
         "    background-color: #ffe066;",
@@ -80,10 +85,19 @@
 
     var nav = document.createElement("nav");
     nav.setAttribute("aria-label", "フッターナビゲーション");
+    var currentPage = window.location.pathname.split("/").pop() || "index.html";
     links.forEach(function (link) {
         var a = document.createElement("a");
         a.href = link.href;
         a.textContent = link.label;
+        // 今いるページのピルには目印を付ける（Xリンクは対象外）。
+        var isCurrent =
+            (link.href === "./" && currentPage === "index.html") ||
+            link.href === currentPage;
+        if (isCurrent) {
+            a.setAttribute("aria-current", "page");
+            a.textContent = link.label + " ●今ここ";
+        }
         nav.appendChild(a);
     });
     footer.appendChild(nav);
