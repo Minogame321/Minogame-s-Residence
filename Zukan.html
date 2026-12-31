@@ -763,5 +763,16 @@
 
     <!-- 全ページ共通フッター。リンクの追加・変更は footer.js で行う -->
     <script src="footer.js"></script>
+
+    <!-- 図鑑の件数はこのページの一覧を数えて表示する（数を手書きで固定しない） -->
+    <script>
+        (function () {
+            var count = document.querySelectorAll("article.page").length;
+            var el = document.querySelector(".hero-summary");
+            if (el && count > 0) {
+                el.textContent = el.textContent.replace(/全\d+種/, "全" + count + "種");
+            }
+        })();
+    </script>
 </body>
 </html>
