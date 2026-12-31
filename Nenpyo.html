@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ミノガメ年表 | ミノガメの住処</title>
+<link rel="icon" href="favicon.png">
+<style>
+    /* ミノガメ年表。歩みを時系列で並べる縦型タイムライン。
+       出来事を足すときは .timeline の中に .event を1つコピーして増やす。
+       順番は上が古く、下が新しい。 */
+    body { margin:0; background-color:#3380c8; font-family:sans-serif; color:#17324a; }
+    main { max-width:860px; margin:0 auto; padding:0 16px 20px; }
+    .card { background-color:#b9e48c; border-radius:16px; padding:24px; margin-top:22px; }
+    /* 縦線とミノガメ顔マーカーのタイムライン */
+    .timeline { position:relative; margin:8px 0 0 26px; padding-left:34px; border-left:4px solid #17324a; }
+    .event { position:relative; background-color:#fff; border:2px solid rgba(23,50,74,.25); border-radius:12px; padding:16px; margin-bottom:18px; }
+    .event:last-child { margin-bottom:4px; }
+    .event .face { position:absolute; left:-53px; top:12px; width:34px; height:34px; border-radius:50%; border:2px solid #17324a; background-color:#fff; }
+    .era { display:inline-block; background-color:#ffe066; border:2px solid rgba(23,50,74,.35); border-radius:999px; padding:2px 12px; font-size:13px; font-weight:bold; }
+    .event h2 { margin:8px 0 6px; font-size:20px; }
+    .event p { margin:0 0 10px; line-height:1.8; }
+    .event a { display:inline-block; background-color:#ffe066; border:2px solid rgba(23,50,74,.35); border-radius:10px; padding:8px 16px; font-weight:bold; color:#17324a; text-decoration:none; box-shadow:0 4px 0 rgba(23,50,74,.5); }
+</style>
+</head>
+<body>
+<script src="header.js"></script>
+<main>
+    <div data-hero data-title="ミノガメ年表" data-summary="ミノガメの歩みを時系列でまとめました。"></div>
+    <script src="hero.js"></script>
+
+    <section class="card">
+        <div class="timeline">
+            <!-- 出来事はここに古い順で並べる。足すときは .event をコピー -->
+            <div class="event">
+                <img class="face" src="favicon.png" alt="">
+                <span class="era">4歳ごろ</span>
+                <h2>ゲームデビュー</h2>
+                <p>初めて触れたゲームはスーパーマリオカート。今プレイしても操作的にだいぶむずく感じる。</p>
+                <a href="Games.html">やったゲーム一覧へ</a>
+            </div>
+            <div class="event">
+                <img class="face" src="favicon.png" alt="">
+                <span class="era">大学院時代</span>
+                <h2>深層強化学習の研究</h2>
+                <p>電気通信大学大学院で深層強化学習を研究。格ゲーAIなどの制作物はPortfolioにまとめている。</p>
+                <a href="Portfolio.html">Portfolioへ</a>
+            </div>
+            <div class="event">
+                <img class="face" src="favicon.png" alt="">
+                <span class="era">ミノガメ図鑑</span>
+                <h2>図鑑はNo.039まで</h2>
+                <p>ミノガメのいろいろな姿を集めた図鑑。最新はNo.039「デフォの姿（Ver.5）」。</p>
+                <a href="Zukan.html">ミノガメ図鑑へ</a>
+            </div>
+            <div class="event">
+                <img class="face" src="favicon.png" alt="">
+                <span class="era">いま</span>
+                <h2>UE5でゲーム開発中</h2>
+                <p>Unreal Engine 5で個人制作「MinogameAction」を開発中。過程は開発記に記録している（最新は⑩ ドアの開け閉め）。</p>
+                <a href="Kaihatsuki.html">開発記へ</a>
+            </div>
+        </div>
+    </section>
+</main>
+<script src="footer.js"></script>
+</body>
+</html>
