@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ミノガメの好きなもの棚 | ミノガメの住処</title>
+<link rel="icon" href="favicon.png">
+<style>
+    /* ミノガメの好きなもの棚。ゲームと開発以外の好きなものをカードで並べる。
+       項目を足すときは .fav をコピーして増やす。 */
+    body { margin:0; background-color:#3380c8; font-family:sans-serif; color:#17324a; }
+    main { max-width:860px; margin:0 auto; padding:0 16px 20px; }
+    .card { background-color:#b9e48c; border-radius:16px; padding:24px; margin-top:22px; }
+    .fav { background-color:#fff; border:2px solid rgba(23,50,74,.25); border-radius:12px; padding:16px; margin-bottom:14px; }
+    .fav:last-child { margin-bottom:0; }
+    .genre { display:inline-block; background-color:#ffe066; border:2px solid rgba(23,50,74,.35); border-radius:999px; padding:2px 12px; font-size:13px; font-weight:bold; }
+    .fav h2 { margin:8px 0 6px; font-size:20px; }
+    .fav p { margin:0; line-height:1.8; }
+</style>
+</head>
+<body>
+<script src="header.js"></script>
+<main>
+    <div data-hero data-title="ミノガメの好きなもの棚" data-summary="ゲームと開発以外の好きなものを並べた棚。"></div>
+    <script src="hero.js"></script>
+
+    <section class="card">
+        <!-- 好きなものはここに .fav をコピーして足していく -->
+        <div class="fav">
+            <span class="genre">プロ野球</span>
+            <h2>横浜DeNAベイスターズ</h2>
+            <p>応援しているチーム。ファンクラブ「BlueMates」会員。</p>
+        </div>
+        <div class="fav">
+            <span class="genre">プロレス</span>
+            <h2>新日本プロレス</h2>
+            <p>東京ドーム大会にも行く。2027年1月4日の東京ドーム大会のチケットも確保済み。</p>
+        </div>
+        <div class="fav">
+            <span class="genre">音楽</span>
+            <h2>THE BLUE HEARTS</h2>
+            <p>好きなバンド。</p>
+        </div>
+        <div class="fav">
+            <span class="genre">アニメ</span>
+            <h2>宇宙戦艦ヤマト（リメイク）</h2>
+            <p>音楽が一番ヤマトっぽいと感じている。特にドメル艦隊が集結する場面の曲と、ヤマトがドメル艦隊に囲まれる圧倒感が好き。</p>
+        </div>
+    </section>
+</main>
+<script src="footer.js"></script>
+</body>
+</html>
