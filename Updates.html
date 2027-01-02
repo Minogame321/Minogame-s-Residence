@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>更新履歴 | ミノガメの住処</title>
+<link rel="icon" href="favicon.png">
+<style>
+    /* 更新履歴。このサイトの更新を時系列で並べる縦型タイムライン。
+       更新を足すときは .timeline の一番上に .event を1つコピーして増やす。
+       順番は上が新しく、下が古い。 */
+    body { margin:0; background-color:#3380c8; font-family:sans-serif; color:#17324a; }
+    main { max-width:860px; margin:0 auto; padding:0 16px 20px; }
+    .card { background-color:#b9e48c; border-radius:16px; padding:24px; margin-top:22px; }
+    /* 縦線とミノガメ顔マーカーのタイムライン */
+    .timeline { position:relative; margin:8px 0 0 26px; padding-left:34px; border-left:4px solid #17324a; }
+    .event { position:relative; background-color:#fff; border:2px solid rgba(23,50,74,.25); border-radius:12px; padding:16px; margin-bottom:18px; }
+    .event:last-child { margin-bottom:4px; }
+    .event .face { position:absolute; left:-53px; top:12px; width:34px; height:34px; border-radius:50%; border:2px solid #17324a; background-color:#fff; }
+    .era { display:inline-block; background-color:#ffe066; border:2px solid rgba(23,50,74,.35); border-radius:999px; padding:2px 12px; font-size:13px; font-weight:bold; }
+    .event h2 { margin:8px 0 6px; font-size:20px; }
+    .event p { margin:0 0 10px; line-height:1.8; }
+    .event a { display:inline-block; background-color:#ffe066; border:2px solid rgba(23,50,74,.35); border-radius:10px; padding:8px 16px; font-weight:bold; color:#17324a; text-decoration:none; box-shadow:0 4px 0 rgba(23,50,74,.5); }
+</style>
+</head>
+<body>
+<script src="header.js"></script>
+<main>
+    <div data-hero data-title="更新履歴" data-summary="このサイトの更新を時系列でまとめました。"></div>
+    <script src="hero.js"></script>
+
+    <section class="card">
+        <div class="timeline">
+            <!-- 更新はここに新しい順で並べる。足すときは一番上に .event をコピー -->
+            <div class="event">
+                <img class="face" src="favicon.png" alt="">
+                <span class="era">2027-01-02</span>
+                <h2>日本酒図鑑を公開</h2>
+                <p>飲んだ日本酒を写真と感想で記録するページを追加。No.001は久保田 千寿。</p>
+                <a href="Sake.html">日本酒図鑑へ</a>
+            </div>
+            <div class="event">
+                <img class="face" src="favicon.png" alt="">
+                <span class="era">2027-01-01</span>
+                <h2>道具箱と好きなもの棚を公開</h2>
+                <p>使っている機材・ソフトのページと、好きなものを並べた棚のページを追加。</p>
+                <a href="Tools.html">道具箱へ</a> ／ <a href="Sukinamono.html">好きなもの棚へ</a>
+            </div>
+            <div class="event">
+                <img class="face" src="favicon.png" alt="">
+                <span class="era">2026-12-31</span>
+                <h2>年表を公開</h2>
+                <p>ミノガメの歩みを時系列でまとめたページを追加。</p>
+                <a href="Nenpyo.html">年表へ</a>
+            </div>
+            <div class="event">
+                <img class="face" src="favicon.png" alt="">
+                <span class="era">2026-12-28</span>
+                <h2>「積みゲーだけ見る」を追加</h2>
+                <p>やったゲーム一覧に、積みゲーだけを表示するボタンを追加。</p>
+                <a href="Games.html">やったゲーム一覧へ</a>
+            </div>
+        </div>
+    </section>
+</main>
+<script src="footer.js"></script>
+</body>
+</html>
